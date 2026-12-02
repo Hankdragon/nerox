@@ -393,3 +393,28 @@ html.splash-out .splash-inner { transform: scale(1.04); }
 .splash-bar span { display: block; width: 0; height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width .35s ease; }
 
 .splash-skip { position: absolute; bottom: 28px; margin: 0; font-size: .8rem; color: var(--muted); opacity: .7; animation: splash-fade .5s ease 1s both; }
+
+/* 起始畫面：卡頓 → 衝刺 */
+.splash-bar span { transition: width .55s cubic-bezier(.3, .8, .4, 1); }
+.splash-screen.rush .splash-bar span { transition: width .3s cubic-bezier(.8, 0, .2, 1); }
+.splash-cursor { color: var(--accent); animation: caret 1s steps(1) infinite !important; }
+
+.splash-runner { position: relative; transition: transform .2s ease; }
+.splash-runner::before {
+  /* 速度線 */
+  content: ""; position: absolute; top: 22%; bottom: 22%; right: 70%; width: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 7px, var(--accent) 7px 9px, transparent 9px 16px);
+  opacity: 0; transition: width .35s ease-in, opacity .15s;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000);
+          mask-image: linear-gradient(to right, transparent, #000);
+}
+/* 衝刺前先往後縮、蓄力 */
+.splash-screen.rush .splash-runner { transform: translateX(-14px) rotate(-7deg); }
+/* 衝出去 */
+.splash-screen.dash .splash-runner { transform: translateX(75vw) rotate(6deg) scaleX(1.12); transition: transform .5s cubic-bezier(.6, 0, .9, .45); }
+.splash-screen.dash .splash-runner::before { width: 220px; opacity: .8; }
+.splash-screen.dash .splash-name,
+.splash-screen.dash .splash-log,
+.splash-screen.dash .splash-bar { opacity: 0; transition: opacity .25s ease .05s; }
+html.splash-out .splash-inner { transform: none; }
+.splash-screen.dash .splash-name { animation: none; }
