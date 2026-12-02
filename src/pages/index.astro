@@ -34,7 +34,6 @@ const endpoint = safeUrl(site.contactEndpoint);
       <h2>關於我</h2>
     </div>
     <div class="profile">
-      <p class="prompt" aria-hidden="true"><span class="prompt-path">~/{site.siteName.toLowerCase()}</span> <span class="prompt-sign">$</span> whoami</p>
       <p class="profile-name"><span class="hl">{site.ownerName}</span></p>
       {site.location && <p class="profile-meta"><span class="k">location</span>: {site.location}</p>}
       {site.tagline && <p class="lead">{site.tagline}</p>}
