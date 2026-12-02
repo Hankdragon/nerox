@@ -547,3 +547,16 @@ html.splash-out .splash-inner { transform: none; }
 .whip-spark { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); pointer-events: none; z-index: 4; animation: spark .6s ease-out forwards; }
 .whip-ring { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; border: 2px solid var(--accent); pointer-events: none; z-index: 4; animation: whip-ring .45s ease-out forwards; }
 @keyframes whip-ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(4); opacity: 0; } }
+
+/* About Me：頭像 */
+.profile { display: flex; align-items: center; gap: clamp(28px, 5vw, 56px); }
+.profile-info { min-width: 0; }
+.avatar { position: relative; flex: none; width: clamp(150px, 20vw, 200px); aspect-ratio: 1; margin: 14px 0 14px 14px; }
+.avatar img { position: relative; width: 100%; height: 100%; border-radius: 50%; display: block; box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--border), var(--shadow); transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
+.avatar:hover img { transform: scale(1.04) rotate(-2deg); }
+.avatar-ring { position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); animation: spin 24s linear infinite; }
+.avatar-ring i { position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+@media (max-width: 640px) {
+  .profile { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .avatar { width: 140px; margin-left: 14px; }
+}
