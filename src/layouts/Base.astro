@@ -39,6 +39,19 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
   <script is:inline>
     (function () { try { var t = localStorage.getItem('nerox-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
   </script>
+  {lang === 'en' && alt && (
+    <script is:inline define:vars={{ zhUrl: alt }}>
+      // 英文版首頁：之前選過中文，或瀏覽器是中文（而且沒選過英文），就自動帶到中文版
+      (function () {
+        try {
+          var saved = localStorage.getItem('nerox-lang');
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          var prefersZh = String(langs[0] || '').toLowerCase().indexOf('zh') === 0;
+          if (saved === 'zh' || (!saved && prefersZh)) location.replace(zhUrl + location.hash);
+        } catch (e) {}
+      })();
+    </script>
+  )}
   <script is:inline define:vars={{ fx: site.effects }}>window.__NEROX_FX = fx;</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
