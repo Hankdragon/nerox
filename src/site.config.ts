@@ -19,7 +19,7 @@ export const site = {
   email: 'hank301645@gmail.com',
 
   // 首頁顯示「目前可接案／合作」
-  available: true,
+  available: false,
 
   /**
    * 聯絡表單送出的網址。
