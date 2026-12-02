@@ -1,18 +1,31 @@
 ---
+/**
+ * 吉祥物
+ * alive：眼睛分開畫，會跟著滑鼠轉、會眨眼，點一下會跳（互動效果在 src/scripts/interactions.ts）
+ */
 interface Props {
   class?: string;
   alt?: string;
+  alive?: boolean;
 }
-const { class: className = '', alt = '' } = Astro.props;
-const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/mascot.png`;
+const { class: className = '', alt = '', alive = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<img
-  class:list={['mascot', className]}
-  src={src}
-  width="720"
-  height="642"
-  alt={alt}
-  aria-hidden={alt === '' ? 'true' : undefined}
-  decoding="async"
-  draggable="false"
-/>
+{alive ? (
+  <span class:list={['mascot-live', className]} data-mascot role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}>
+    <img class="mascot" src={`${base}/mascot-body.png`} width="720" height="642" alt="" decoding="async" draggable="false" />
+    <span class="eye eye-l"><i></i></span>
+    <span class="eye eye-r"><i></i></span>
+  </span>
+) : (
+  <img
+    class:list={['mascot', className]}
+    src={`${base}/mascot.png`}
+    width="720"
+    height="642"
+    alt={alt}
+    aria-hidden={alt === '' ? 'true' : undefined}
+    decoding="async"
+    draggable="false"
+  />
+)}

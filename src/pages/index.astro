@@ -21,9 +21,9 @@ const endpoint = safeUrl(site.contactEndpoint);
       <div class="orbit o1"></div>
       <div class="orbit o2"><span></span></div>
       <div class="orbit o3"><span></span></div>
-      <Mascot class="hero-mascot" />
+      <Mascot class="hero-mascot" alive />
     </div>
-    <h1 class="hero-title">{site.siteName}</h1>
+    <h1 class="hero-title" aria-label={site.siteName}>{[...site.siteName].map((c, i) => <span aria-hidden="true" style={`--i:${i}`}>{c}</span>)}</h1>
     <a class="scroll-cue" href="#about">About Me <span aria-hidden="true">↓</span></a>
   </section>
 
@@ -64,7 +64,7 @@ const endpoint = safeUrl(site.contactEndpoint);
     </div>
     {projects.length === 0 ? (
       <div class="empty card">
-        <Mascot class="empty-mascot" />
+        <Mascot class="empty-mascot" alive />
         <p>Projects coming soon.</p>
         {github && <a class="btn" href={github} target="_blank" rel="noopener">Visit my GitHub</a>}
       </div>
@@ -119,7 +119,7 @@ const endpoint = safeUrl(site.contactEndpoint);
           </form>
           {site.email && <p class="contact-alt">or email <a href={`mailto:${site.email}`}>{site.email}</a></p>}
           <div class="card notice notice-ok" id="contact-ok" role="status" hidden>
-            <Mascot class="notice-mascot" />
+            <Mascot class="notice-mascot" alive />
             <div>
               <h3>Message sent!</h3>
               <p>Thanks for reaching out. I'll get back to you soon.</p>
@@ -130,7 +130,7 @@ const endpoint = safeUrl(site.contactEndpoint);
         <div class="card mail-card">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>new_message.txt</span></div>
           <div class="mail-body">
-            <Mascot class="notice-mascot" />
+            <Mascot class="notice-mascot" alive />
             <div>
               <p class="mail-addr">{site.email}</p>
               <div class="actions">
