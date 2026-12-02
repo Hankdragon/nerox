@@ -1,7 +1,7 @@
 /**
  * 首頁：吉祥物拿出鞭子抽一下 Nerox 文字
  * - 進入首頁（起始畫面結束後）自動抽一次
- * - 之後點吉祥物或 Nerox 字可以再抽
+ * - 之後偶爾（每 25～60 秒隨機一次）再抽，只在首頁畫面看得到、分頁在前景時才會抽
  * 設定「減少動態效果」時不播放。
  */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -138,13 +138,19 @@ if (!reduce && hero && mascot && title) {
     requestAnimationFrame(frame);
   };
 
-  mascot.addEventListener('click', crack);
-  title.addEventListener('click', crack);
-  title.style.cursor = 'pointer';
+  // 偶爾再抽一次：首頁在畫面上、分頁在前景時才抽
+  let heroVisible = true;
+  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }, { threshold: 0.5 }).observe(hero);
+  const scheduleRandom = () => {
+    setTimeout(() => {
+      if (heroVisible && document.visibilityState === 'visible') crack();
+      scheduleRandom();
+    }, 25000 + Math.random() * 35000);
+  };
 
   // 進來先抽一次（等起始畫面結束）
   const root = document.documentElement;
-  const go = () => setTimeout(crack, 700);
+  const go = () => { setTimeout(crack, 700); scheduleRandom(); };
   if (root.classList.contains('splash')) {
     const mo = new MutationObserver(() => {
       if (!root.classList.contains('splash')) { mo.disconnect(); go(); }
