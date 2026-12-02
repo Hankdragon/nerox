@@ -555,7 +555,9 @@ html.splash-out .splash-inner { transform: none; }
 .avatar-frame { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #CCCBCF; box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--border), var(--shadow); transition: transform .3s cubic-bezier(.2, .8, .3, 1); isolation: isolate; }
 .avatar:hover .avatar-frame { transform: scale(1.04) rotate(-2deg); }
 .avatar-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 50%; }
-.avatar-mascot { position: absolute; left: 50%; bottom: 8%; width: 62%; transform: translate(-260%, 0); transform-origin: 50% 100%; }
+.avatar-intruder { position: absolute; left: 50%; bottom: 8%; width: 62%; pointer-events: none; aspect-ratio: 720 / 642; transform: translate(-260%, 0); transform-origin: 50% 100%; }
+.avatar-intruder .avatar-mascot { position: absolute; inset: 0; width: 100%; opacity: 0; }
+.avatar-side { position: absolute; left: 50%; bottom: 0; height: 96%; width: auto; transform: translateX(-50%); opacity: 0; }
 .avatar-ring { position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); animation: spin 24s linear infinite; }
 .avatar-ring i { position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 @media (max-width: 640px) {
@@ -565,7 +567,12 @@ html.splash-out .splash-inner { transform: none; }
 
 /* 頭像框：吉祥物闖進來 */
 .avatar.intrude .avatar-img { animation: avatar-shoved 3.2s cubic-bezier(.3, .7, .3, 1) both; }
-.avatar.intrude .avatar-mascot { animation: mascot-intrude 3.2s ease both; }
+.avatar.intrude .avatar-intruder { animation: mascot-intrude 3.2s ease both; }
+/* 一開始側身衝進來推開頭像，站定後轉成正面 */
+.avatar.intrude .avatar-side { animation: show-side 3.2s linear both; }
+.avatar.intrude .avatar-mascot { animation: show-front 3.2s linear both; }
+@keyframes show-side  { 0%, 18% { opacity: 1; } 19%, 100% { opacity: 0; } }
+@keyframes show-front { 0%, 18% { opacity: 0; } 19%, 100% { opacity: 1; } }
 @keyframes avatar-shoved {
   0%   { transform: none; }
   9%   { transform: translateX(-5%) rotate(-3deg); }
@@ -576,8 +583,11 @@ html.splash-out .splash-inner { transform: none; }
 }
 @keyframes mascot-intrude {
   0%   { transform: translate(-260%, 0); }
-  13%  { transform: translate(-50%, 0) scale(1.1, .9); }
-  19%  { transform: translate(-50%, 0) scale(1); }
+  9%   { transform: translate(-95%, 0) rotate(10deg); }
+  13%  { transform: translate(-50%, 0) rotate(14deg) scale(1.05, .95); }
+  18%  { transform: translate(-50%, 0) rotate(0deg); }
+  19%  { transform: translate(-50%, 0) scale(1.1, .9); }
+  23%  { transform: translate(-50%, 0) scale(1); }
   27%  { transform: translate(-50%, -40%) scale(.94, 1.07); }
   35%  { transform: translate(-50%, 0) scale(1.1, .88); }
   41%  { transform: translate(-50%, 0) scale(1); }
