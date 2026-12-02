@@ -511,3 +511,39 @@ html.splash-out .splash-inner { transform: none; }
 
 /* 選單：目前所在區塊 */
 .nav-links a[aria-current] { color: var(--text); background: var(--accent-soft); }
+
+/* =========================================================
+   首頁：吉祥物甩鞭子
+   ========================================================= */
+:root { --whip: #5A3E2F; --whip-handle: #3B2A20; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --whip: #D2A679; --whip-handle: #8C6243; } }
+:root[data-theme="dark"] { --whip: #D2A679; --whip-handle: #8C6243; }
+
+.hero-center { position: relative; }
+.whip-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; opacity: 0; }
+.whip-lash { fill: none; stroke: var(--whip); stroke-width: 3.5; stroke-linecap: round; }
+.whip-handle { fill: none; stroke: var(--whip-handle); stroke-width: 9; stroke-linecap: round; }
+.whip-tip { fill: var(--accent); }
+
+/* 吉祥物：蓄力往後仰、甩出去往前傾 */
+.hero-center .hero-mascot { transform-origin: 50% 90%; transition: translate .4s cubic-bezier(.2, .8, .3, 1), rotate .2s ease; }
+.hero-center .hero-mascot.whip-windup { rotate: -9deg; }
+.hero-center .hero-mascot.whip-strike { rotate: 7deg; transition: translate .4s, rotate .08s ease-in; }
+
+/* Nerox 被打到 */
+.hero-title { position: relative; z-index: 2; }
+.hero-title.hit { animation: hit .55s cubic-bezier(.3, .7, .4, 1); }
+.hero-title.hit span { animation: hit-letter .5s ease calc(var(--i) * 35ms); }
+@keyframes hit {
+  0%   { transform: none; }
+  12%  { transform: translate(7px, 5px) skewX(-10deg) scale(1.05, .9); color: var(--accent); text-shadow: 0 0 24px var(--glow); }
+  28%  { transform: translate(-6px, -2px) skewX(7deg); }
+  44%  { transform: translate(4px, 1px) skewX(-4deg); color: var(--accent); }
+  62%  { transform: translate(-2px, 0) skewX(2deg); }
+  100% { transform: none; }
+}
+@keyframes hit-letter { 0%, 100% { translate: 0 0; } 30% { translate: 0 -10px; } 60% { translate: 0 3px; } }
+
+.whip-spark { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); pointer-events: none; z-index: 4; animation: spark .6s ease-out forwards; }
+.whip-ring { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; border: 2px solid var(--accent); pointer-events: none; z-index: 4; animation: whip-ring .45s ease-out forwards; }
+@keyframes whip-ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(4); opacity: 0; } }
