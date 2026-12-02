@@ -46,6 +46,7 @@ if (!reduce) {
   let lastMove = 0;
 
   const look = (m: HTMLElement, px: number, py: number) => {
+    if (m.dataset.busy) return; // 正在甩鞭子時不要亂看
     const r = m.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height * 0.38;
@@ -84,6 +85,7 @@ if (!reduce) {
   // 點一下會跳，還會冒出小火花
   mascots.forEach((m) => {
     m.style.cursor = 'pointer';
+    if (m.classList.contains('hero-mascot')) return; // 首頁的吉祥物點了是甩鞭子（whip.ts）
     m.addEventListener('click', () => {
       m.classList.remove('boing');
       void m.offsetWidth;
