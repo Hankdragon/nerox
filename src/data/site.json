@@ -1,0 +1,25 @@
+{
+  "siteName": "Nerox",
+  "ownerName": "Tingjung Lo",
+  "tagline": "",
+  "about": [],
+  "location": "Taiwan",
+  "skills": [],
+  "github": "https://github.com/Hankdragon",
+  "email": "hank301645@gmail.com",
+  "contactEndpoint": "",
+  "analytics": {
+    "goatcounter": "",
+    "cloudflareToken": ""
+  },
+  "effects": {
+    "splash": true,
+    "whip": true,
+    "whipMinSeconds": 15,
+    "whipMaxSeconds": 30,
+    "avatarIntruder": true,
+    "avatarMinSeconds": 12,
+    "avatarMaxSeconds": 25,
+    "cursorEffects": true
+  }
+}

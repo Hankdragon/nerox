@@ -26,6 +26,7 @@ const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.an
   <script is:inline>
     (function () { try { var t = localStorage.getItem('nerox-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
   </script>
+  <script is:inline define:vars={{ fx: site.effects }}>window.__NEROX_FX = fx;</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
@@ -49,7 +50,7 @@ const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.an
   {cfToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
 </head>
 <body>
-  {splash && <Splash />}
+  {splash && site.effects.splash && <Splash />}
   <a class="skip" href="#main">Skip to content</a>
   <div class="tech-bg" aria-hidden="true"></div>
 

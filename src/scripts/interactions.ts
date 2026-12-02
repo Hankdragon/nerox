@@ -7,7 +7,8 @@
  * 設定「減少動態效果」時只保留進度條和選單標示。
  */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const fx = (window as any).__NEROX_FX ?? {};
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches && fx.cursorEffects !== false;
 const root = document.documentElement;
 
 /* ---------- 捲動進度條 ---------- */

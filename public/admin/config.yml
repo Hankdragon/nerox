@@ -1,0 +1,104 @@
+# Nerox 控制台設定（Sveltia CMS）
+# 登入方式：在控制台按「Sign In with Token」，貼上 GitHub 權杖（作法見 README）
+
+backend:
+  name: github
+  repo: Hankdragon/nerox
+  branch: main
+  commit_messages:
+    create: "控制台：新增 {{collection}}「{{slug}}」"
+    update: "控制台：更新 {{collection}}「{{slug}}」"
+    delete: "控制台：刪除 {{collection}}「{{slug}}」"
+    uploadMedia: "控制台：上傳 {{path}}"
+    deleteMedia: "控制台：刪除 {{path}}"
+
+site_url: https://hankdragon.github.io/nerox/
+display_url: https://hankdragon.github.io/nerox/
+logo:
+  src: https://hankdragon.github.io/nerox/favicon.png
+
+# 作品封面圖放在 public/projects/
+media_folder: public/projects
+public_folder: /nerox/projects
+
+collections:
+  # ---------- 網站設定 ----------
+  - name: settings
+    label: 網站設定
+    files:
+      - name: site
+        label: 個人資料與特效
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: siteName, label: 網站名稱, widget: string }
+          - { name: ownerName, label: 你的名字, widget: string }
+          - { name: location, label: 所在地, widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: github, label: GitHub 網址, widget: string, required: false }
+          - name: tagline
+            label: 一句話介紹
+            hint: 顯示在 About Me 名字下方，留空就不顯示
+            widget: string
+            required: false
+          - name: about
+            label: 關於我（段落）
+            hint: 每一項是一個段落，留空就不顯示
+            widget: list
+            field: { name: paragraph, label: 段落, widget: text }
+            required: false
+          - name: skills
+            label: 技能標籤
+            hint: 留空就不顯示
+            widget: list
+            field: { name: skill, label: 技能, widget: string }
+            required: false
+          - name: contactEndpoint
+            label: 聯絡表單網址（Formspree）
+            hint: 例如 https://formspree.io/f/xxxxxx，留空就只顯示 Email 按鈕
+            widget: string
+            required: false
+          - name: analytics
+            label: 流量統計
+            widget: object
+            collapsed: true
+            fields:
+              - { name: goatcounter, label: GoatCounter 代碼, hint: "例如 nerox", widget: string, required: false }
+              - { name: cloudflareToken, label: Cloudflare Web Analytics token, widget: string, required: false }
+          - name: effects
+            label: 特效開關
+            widget: object
+            fields:
+              - { name: splash, label: 起始畫面, widget: boolean, default: true }
+              - { name: whip, label: 首頁吉祥物甩鞭子, widget: boolean, default: true }
+              - { name: whipMinSeconds, label: 甩鞭子間隔（最短秒數）, widget: number, value_type: int, min: 0, default: 15 }
+              - { name: whipMaxSeconds, label: 甩鞭子間隔（最長秒數）, hint: "最短和最長都填 0：只在進入首頁時甩一次", widget: number, value_type: int, min: 0, default: 30 }
+              - { name: avatarIntruder, label: 吉祥物闖進頭像框, widget: boolean, default: true }
+              - { name: avatarMinSeconds, label: 闖進頭像框間隔（最短秒數）, widget: number, value_type: int, min: 0, default: 12 }
+              - { name: avatarMaxSeconds, label: 闖進頭像框間隔（最長秒數）, hint: "最短和最長都填 0：只在第一次看到時演一次", widget: number, value_type: int, min: 0, default: 25 }
+              - { name: cursorEffects, label: 滑鼠特效（背景光、卡片傾斜、按鈕磁吸）, widget: boolean, default: true }
+
+  # ---------- 作品 ----------
+  - name: projects
+    label: 作品
+    label_singular: 作品
+    folder: src/content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{order}} · {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: 作品名稱, widget: string }
+      - { name: summary, label: 介紹, widget: text, required: false }
+      - name: tech
+        label: 標籤
+        widget: list
+        field: { name: tag, label: 標籤, widget: string }
+        required: false
+      - { name: repo, label: GitHub 網址, widget: string, required: false }
+      - { name: url, label: 作品網址, widget: string, required: false }
+      - { name: image, label: 封面圖, hint: "建議 16:9，例如 1200×675", widget: image, required: false }
+      - { name: order, label: 排序, hint: "數字越小越前面", widget: number, value_type: int, default: 100 }
+      - { name: draft, label: 先隱藏（草稿）, widget: boolean, default: false }
