@@ -10,7 +10,7 @@ Tingjung Lo 的個人網站，用 [Astro](https://astro.build) 做成靜態網�
 
 | 想改什麼 | 改哪個檔案 |
 | --- | --- |
-| 名字、一句話介紹、關於我、技能、GitHub、Email | `src/site.config.ts` |
+| 名字、一句話介紹、關於我、技能、GitHub、Email（介紹和技能留空就不顯示） | `src/site.config.ts` |
 | 新增／修改作品 | `src/content/projects/` 裡的 `.md` 檔 |
 | 作品封面圖 | 放到 `public/projects/`，再在作品檔寫 `image: 檔名.png` |
 | 吉祥物、網站小圖示 | `public/mascot.png`、`public/favicon.png` |

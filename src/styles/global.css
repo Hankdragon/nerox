@@ -349,3 +349,7 @@ body { position: relative; }
 @media (max-width: 560px) {
   .mail-body { flex-direction: column; align-items: flex-start; }
 }
+
+/* 關於我：沒有文字介紹時，只顯示資料卡 */
+.about-grid.solo { grid-template-columns: minmax(0, 520px); }
+.about-grid.solo .about-card dl { margin-bottom: 0; }

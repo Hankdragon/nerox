@@ -61,7 +61,7 @@ const ogImage = new URL(`${base}/mascot.png`, Astro.site);
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName} <span class="build">// built with Astro</span></p>
+      <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName}</p>
       <div class="footer-links">
         {site.github && <a href={site.github} target="_blank" rel="noopener">GitHub</a>}
         {site.email && <a href={`mailto:${site.email}`}>Email</a>}
