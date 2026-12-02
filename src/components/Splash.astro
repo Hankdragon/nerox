@@ -1,0 +1,75 @@
+---
+/**
+ * 起始畫面：每次開啟瀏覽器分頁只顯示一次（重新整理、換頁不會再出現）。
+ * 訪客設定「減少動態效果」或關閉 JavaScript 時不顯示。
+ */
+import Mascot from './Mascot.astro';
+import { site } from '../site.config';
+---
+<script is:inline>
+  (function () {
+    try {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && !sessionStorage.getItem('nerox-splash')) document.documentElement.classList.add('splash');
+    } catch (e) {}
+  })();
+</script>
+
+<div class="splash-screen" id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <Mascot class="splash-mascot" />
+    <p class="splash-name">{site.siteName}</p>
+    <div class="splash-log" id="splash-log"></div>
+    <div class="splash-bar"><span id="splash-bar"></span></div>
+  </div>
+  <p class="splash-skip">點一下或按任意鍵略過</p>
+</div>
+
+<script>
+  const root = document.documentElement;
+  if (root.classList.contains('splash')) {
+    const splash = document.getElementById('splash')!;
+    const log = document.getElementById('splash-log')!;
+    const bar = document.getElementById('splash-bar')!;
+    const lines: [string, string][] = [
+      ['cmd', '$ ./start nerox'],
+      ['ok', 'loading profile'],
+      ['ok', 'mounting projects'],
+      ['ok', 'ready'],
+    ];
+    const timers: number[] = [];
+    let done = false;
+
+    const finish = () => {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      try { sessionStorage.setItem('nerox-splash', '1'); } catch {}
+      bar.style.width = '100%';
+      root.classList.add('splash-out');
+      setTimeout(() => root.classList.remove('splash', 'splash-out'), 520);
+      removeEventListener('keydown', finish);
+    };
+
+    lines.forEach(([kind, text], i) => {
+      timers.push(window.setTimeout(() => {
+        const p = document.createElement('p');
+        if (kind === 'ok') {
+          const tag = document.createElement('span');
+          tag.className = 'ok';
+          tag.textContent = '[ ok ] ';
+          p.append(tag, text);
+        } else {
+          p.className = 'cmd';
+          p.textContent = text;
+        }
+        log.appendChild(p);
+        bar.style.width = `${((i + 1) / lines.length) * 100}%`;
+      }, 300 + i * 360));
+    });
+    timers.push(window.setTimeout(finish, 300 + lines.length * 360 + 380));
+
+    addEventListener('keydown', finish);
+    splash.addEventListener('click', finish);
+  }
+</script>
