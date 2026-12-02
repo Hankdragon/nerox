@@ -23,4 +23,14 @@ export const site = {
    * 把它給你的網址貼在這裡，例如 'https://formspree.io/f/abcdwxyz'。
    */
   contactEndpoint: '',
+
+  /**
+   * 流量統計（二選一，都留空就不統計）
+   * GoatCounter：到 https://www.goatcounter.com 免費註冊，填你選的代碼，例如 'nerox'
+   * Cloudflare Web Analytics：在 Cloudflare 後台新增網站後，填它給的 token
+   */
+  analytics: {
+    goatcounter: '',
+    cloudflareToken: '',
+  },
 };

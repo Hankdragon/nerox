@@ -1,6 +1,6 @@
 ---
 /**
- * 起始畫面：每次載入首頁都會顯示（重新整理也會），可點擊或按鍵略過。
+ * 起始畫面：每次載入首頁都會顯示（重新整理也會），約 3 秒，可點擊或按鍵略過。
  * 訪客設定「減少動態效果」或關閉 JavaScript 時不顯示。
  */
 import Mascot from './Mascot.astro';
@@ -22,7 +22,7 @@ import { site } from '../site.config';
     <div class="splash-log" id="splash-log"></div>
     <div class="splash-bar"><span id="splash-bar"></span></div>
   </div>
-  <p class="splash-skip">點一下或按任意鍵略過</p>
+  <p class="splash-skip">Click or press any key to skip</p>
 </div>
 
 <script>
@@ -69,22 +69,22 @@ import { site } from '../site.config';
     };
 
     // 前段：慢慢跑、卡住好幾次
-    at(400,  () => { addLine('cmd', '$ ./start nerox'); log.appendChild(cursor); setBar(5); });
-    at(1150, () => { addLine('ok', 'loading profile'); setBar(12); });
-    at(1750, () => setBar(14));                       // 卡
-    at(2350, () => { addLine('ok', 'initializing theme'); setBar(21); });
-    at(2950, () => setBar(23));                       // 又卡
+    at(250,  () => { addLine('cmd', '$ ./start nerox'); log.appendChild(cursor); setBar(5); });
+    at(650,  () => { addLine('ok', 'loading profile'); setBar(12); });
+    at(950,  () => setBar(14));                       // 卡
+    at(1250, () => { addLine('ok', 'initializing theme'); setBar(21); });
+    at(1500, () => setBar(23));                       // 又卡
 
     // 後段：一口氣衝完
-    at(3500, () => {
+    at(1750, () => {
       cursor.remove();
       splash.classList.add('rush');
       addLine('ok', 'waking up mascot');
       setBar(100);
     });
-    at(3580, () => addLine('ok', 'mounting projects'));
-    at(3660, () => addLine('ok', 'ready'));
-    at(3900, finish);
+    at(1820, () => addLine('ok', 'mounting projects'));
+    at(1890, () => addLine('ok', 'ready'));
+    at(2100, finish);
 
     addEventListener('keydown', finish);
     splash.addEventListener('click', finish);

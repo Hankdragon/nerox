@@ -13,7 +13,7 @@ Tingjung Lo 的個人網站，用 [Astro](https://astro.build) 做成靜態網�
 | 名字、一句話介紹、關於我、技能、GitHub、Email（介紹和技能留空就不顯示） | `src/site.config.ts` |
 | 新增／修改作品 | `src/content/projects/` 裡的 `.md` 檔 |
 | 作品封面圖 | 放到 `public/projects/`，再在作品檔寫 `image: 檔名.png` |
-| 吉祥物、網站小圖示 | `public/mascot.png`、`public/favicon.png` |
+| 吉祥物、網站小圖示、分享預覽圖 | `public/mascot.png`、`public/favicon.png`、`public/og.png` |
 | 顏色、版面 | `src/styles/global.css` |
 
 ### 新增一個作品
@@ -45,6 +45,17 @@ order: 2
 3. 貼到 `src/site.config.ts` 的 `contactEndpoint`
 
 留言會直接寄到你的信箱。
+
+### 流量統計
+
+在 `src/site.config.ts` 的 `analytics` 填一個就好：
+
+- **GoatCounter**：到 [goatcounter.com](https://www.goatcounter.com) 免費註冊，填你選的代碼（例如 `nerox`）
+- **Cloudflare Web Analytics**：在 Cloudflare 後台新增網站，填它給的 token
+
+### 分享預覽圖
+
+貼連結到 LINE、FB、Discord 時顯示的圖片是 `public/og.png`（1200×630）。
 
 ## 在自己電腦上跑
 

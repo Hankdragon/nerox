@@ -10,16 +10,18 @@ interface Props {
   description?: string;
   splash?: boolean;
 }
-const { splash = false, title = `${site.siteName} — ${site.ownerName}`, description = site.tagline || `${site.ownerName} 的個人網站` } = Astro.props;
+const { splash = false, title = `${site.siteName} — ${site.ownerName}`, description = site.tagline || `Personal website of ${site.ownerName}` } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/`;
 const isHome = Astro.url.pathname.replace(/\/$/, '') === base;
 const link = (hash: string) => (isHome ? hash : `${home}${hash}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`${base}/mascot.png`, Astro.site);
+const ogImage = new URL(`${base}/og.png`, Astro.site);
+const gc = /^[a-z0-9-]+$/i.test(site.analytics.goatcounter) ? site.analytics.goatcounter : '';
+const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.analytics.cloudflareToken : '';
 ---
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <script is:inline>
     (function () { try { var t = localStorage.getItem('nerox-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
@@ -34,21 +36,27 @@ const ogImage = new URL(`${base}/mascot.png`, Astro.site);
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={ogImage} />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href={`${base}/favicon.png`} type="image/png" />
   <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+  {gc && <script is:inline async data-goatcounter={`https://${gc}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
+  {cfToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
 </head>
 <body>
   {splash && <Splash />}
-  <a class="skip" href="#main">跳到主要內容</a>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="tech-bg" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href={home}><Mascot class="brand-mascot" /><span>{site.siteName}</span></a>
-      <nav class="nav-links" aria-label="主選單">
+      <nav class="nav-links" aria-label="Main">
         <a href={link('#top')}>Home</a>
         <a href={link('#about')}>About Me</a>
         <a href={link('#projects')}>Projects</a>
