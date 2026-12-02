@@ -51,10 +51,12 @@ const endpoint = safeUrl(site.contactEndpoint);
       <p class="eyebrow">01 · about</p>
       <h2>關於我</h2>
     </div>
-    <div class="about-grid">
-      <div class="about-text">
-        {site.about.map((p) => <p>{p}</p>)}
-      </div>
+    <div class:list={['about-grid', { solo: site.about.length === 0 }]}>
+      {site.about.length > 0 && (
+        <div class="about-text">
+          {site.about.map((p) => <p>{p}</p>)}
+        </div>
+      )}
       <aside class="card about-card">
         <dl>
           {site.location && (<><dt>所在地</dt><dd>{site.location}</dd></>)}

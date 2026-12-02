@@ -8,13 +8,10 @@ export const site = {
   tagline: '', // 首頁名字下方的一句話，留空就不顯示
 
   // 關於我：一個字串是一個段落
-  about: [
-    '嗨，我是 Tingjung Lo。',
-    '這裡是我的個人網站 Nerox，收錄我做過的專案、正在研究的技術，以及一些想法。歡迎看看，也歡迎來信聊聊。',
-  ],
+  about: [] as string[],
 
   location: 'Taiwan',
-  skills: ['PHP', 'JavaScript', 'HTML / CSS', 'MySQL', 'Git', 'Astro'],
+  skills: [] as string[], // 例如 ['PHP', 'JavaScript']，留空就不顯示
   github: 'https://github.com/Hankdragon',
   email: 'hank301645@gmail.com',
 
