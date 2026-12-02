@@ -36,7 +36,10 @@ const endpoint = safeUrl(site.contactEndpoint);
     <div class="profile">
       <div class="avatar" aria-hidden="true">
         <span class="avatar-ring"><i></i></span>
-        <img src={`${base}/avatar.webp`} width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false" />
+        <div class="avatar-frame">
+          <img class="avatar-img" src={`${base}/avatar.webp`} width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false" />
+          <Mascot class="avatar-mascot" alive />
+        </div>
       </div>
       <div class="profile-info">
         <p class="profile-name"><span class="hl">{site.ownerName}</span></p>
@@ -153,6 +156,7 @@ const endpoint = safeUrl(site.contactEndpoint);
 
 <script>
   import '../scripts/whip';
+  import '../scripts/avatar';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 打字效果
