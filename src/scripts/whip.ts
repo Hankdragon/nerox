@@ -1,7 +1,8 @@
 /**
  * 首頁：吉祥物拿出鞭子抽一下 Nerox 文字
  * - 進入首頁（起始畫面結束後）自動抽一次
- * - 之後偶爾（每 25～60 秒隨機一次）再抽，只在首頁畫面看得到、分頁在前景時才會抽
+ * - 之後每 15～30 秒隨機再抽一次，只在首頁畫面看得到、分頁在前景時才會抽
+ * - 點 Nerox 文字：文字震一下、閃橘光、冒火花（不會出鞭子）
  * 設定「減少動態效果」時不播放。
  */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,6 +71,14 @@ if (!reduce && hero && mascot && title) {
     setTimeout(() => ring.remove(), 500);
   };
 
+  // Nerox 被打到的效果（震動、閃橘光、火花）
+  const hitTitle = (at: P) => {
+    title.classList.remove('hit');
+    void title.offsetWidth;
+    title.classList.add('hit');
+    burst(at);
+  };
+
   let running = false;
   const crack = () => {
     if (running) return;
@@ -111,10 +120,7 @@ if (!reduce && hero && mascot && title) {
       } else if (el < T_WIND + T_STRIKE + T_HOLD) {
         if (!hit) {
           hit = true;
-          title.classList.remove('hit');
-          void title.offsetWidth;
-          title.classList.add('hit');
-          burst(target);
+          hitTitle(target);
         }
         const t = (el - T_WIND - T_STRIKE) / T_HOLD;
         const wob = Math.sin(t * Math.PI * 4) * (1 - t) * 18 * s;
@@ -145,8 +151,15 @@ if (!reduce && hero && mascot && title) {
     setTimeout(() => {
       if (heroVisible && document.visibilityState === 'visible') crack();
       scheduleRandom();
-    }, 25000 + Math.random() * 35000);
+    }, 15000 + Math.random() * 15000);
   };
+
+  // 點 Nerox：在點的位置被打一下
+  title.style.cursor = 'pointer';
+  title.addEventListener('click', (e) => {
+    const h = hero.getBoundingClientRect();
+    hitTitle({ x: e.clientX - h.left, y: e.clientY - h.top });
+  });
 
   // 進來先抽一次（等起始畫面結束）
   const root = document.documentElement;
