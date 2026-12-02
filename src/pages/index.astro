@@ -19,7 +19,6 @@ const endpoint = safeUrl(site.contactEndpoint);
   <!-- Hero -->
   <section class="hero wrap" id="top">
     <div class="hero-text">
-      {site.available && <p class="pill"><span class="dot"></span>目前可接案／合作</p>}
       <p class="prompt" aria-hidden="true"><span class="prompt-path">~/{site.siteName.toLowerCase()}</span> <span class="prompt-sign">$</span> whoami</p>
       <h1><span class="hl">{site.ownerName}</span></h1>
       {site.tagline && <p class="lead"><span data-typed>{site.tagline}</span><span class="caret" aria-hidden="true"></span></p>}
