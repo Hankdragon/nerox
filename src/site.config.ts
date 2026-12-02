@@ -5,7 +5,7 @@
 export const site = {
   siteName: 'Nerox',
   ownerName: 'Tingjung Lo',
-  tagline: '寫程式、做產品，把想法變成能用的東西。',
+  tagline: '', // 首頁名字下方的一句話，留空就不顯示
 
   // 關於我：一個字串是一個段落
   about: [

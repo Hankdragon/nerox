@@ -8,7 +8,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title = `${site.siteName} — ${site.ownerName}`, description = site.tagline } = Astro.props;
+const { title = `${site.siteName} — ${site.ownerName}`, description = site.tagline || `${site.ownerName} 的個人網站` } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/`;
 const isHome = Astro.url.pathname.replace(/\/$/, '') === base;
