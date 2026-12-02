@@ -1,25 +1,34 @@
 /**
  * Nerox 網站設定
- * 實際內容在 src/data/site.json，可以直接改，也可以在控制台（/nerox/admin/）修改。
+ * 實際內容在 src/data/site.json（經歷在 src/data/timeline.json），
+ * 可以直接改，也可以在控制台（/nerox/admin/）修改。
  */
 import data from './data/site.json';
+import timelineData from './data/timeline.json';
 
 const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : d);
+const str = (v: unknown) => (typeof v === 'string' ? v : '');
+const list = (v: unknown) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.trim() !== '') : []) as string[];
 const fx = (data.effects ?? {}) as Partial<typeof data.effects>;
 
 export const site = {
-  siteName: data.siteName || 'Nerox',
-  ownerName: data.ownerName || '',
-  tagline: data.tagline ?? '',
-  about: (data.about ?? []) as string[],
-  location: data.location ?? '',
-  skills: (data.skills ?? []) as string[],
-  github: data.github ?? '',
-  email: data.email ?? '',
-  contactEndpoint: data.contactEndpoint ?? '',
+  siteName: str(data.siteName) || 'Nerox',
+  ownerName: str(data.ownerName),
+  ownerNameZh: str(data.ownerNameZh),
+  tagline: str(data.tagline),
+  taglineEn: str(data.taglineEn),
+  about: list(data.about),
+  aboutEn: list(data.aboutEn),
+  location: str(data.location),
+  locationZh: str(data.locationZh),
+  skills: list(data.skills),
+  github: str(data.github),
+  email: str(data.email),
+  contactEndpoint: str(data.contactEndpoint),
+  googleVerification: str(data.googleVerification),
   analytics: {
-    goatcounter: data.analytics?.goatcounter ?? '',
-    cloudflareToken: data.analytics?.cloudflareToken ?? '',
+    goatcounter: str(data.analytics?.goatcounter),
+    cloudflareToken: str(data.analytics?.cloudflareToken),
   },
   effects: {
     splash: fx.splash !== false,
@@ -32,5 +41,35 @@ export const site = {
     cursorEffects: fx.cursorEffects !== false,
   },
 };
+
+export type TimelineItem = {
+  date: string;
+  type: 'certificate' | 'competition' | 'coaching' | 'education' | 'other';
+  title: string;
+  title_en: string;
+  org: string;
+  org_en: string;
+  result: string;
+  result_en: string;
+  link: string;
+};
+
+const TYPES = ['certificate', 'competition', 'coaching', 'education', 'other'];
+export const timeline: TimelineItem[] = ((timelineData as { items?: unknown[] }).items ?? [])
+  .map((raw) => {
+    const r = (raw ?? {}) as Record<string, unknown>;
+    return {
+      date: str(r.date),
+      type: (TYPES.includes(str(r.type)) ? str(r.type) : 'other') as TimelineItem['type'],
+      title: str(r.title),
+      title_en: str(r.title_en),
+      org: str(r.org),
+      org_en: str(r.org_en),
+      result: str(r.result),
+      result_en: str(r.result_en),
+      link: str(r.link),
+    };
+  })
+  .filter((i) => i.title || i.title_en);
 
 export type Effects = typeof site.effects;

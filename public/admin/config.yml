@@ -32,18 +32,31 @@ collections:
         format: json
         fields:
           - { name: siteName, label: 網站名稱, widget: string }
-          - { name: ownerName, label: 你的名字, widget: string }
-          - { name: location, label: 所在地, widget: string, required: false }
+          - { name: ownerName, label: 你的名字（英文）, widget: string }
+          - { name: ownerNameZh, label: 你的名字（中文）, hint: "顯示在英文名字下方，也會讓 Google 用中文名字找到你；留空就不顯示", widget: string, required: false }
+          - { name: location, label: 所在地（英文）, widget: string, required: false }
+          - { name: locationZh, label: 所在地（中文）, widget: string, required: false }
           - { name: email, label: Email, widget: string, required: false }
           - { name: github, label: GitHub 網址, widget: string, required: false }
           - name: tagline
-            label: 一句話介紹
+            label: 一句話介紹（中文）
             hint: 顯示在 About Me 名字下方，留空就不顯示
             widget: string
             required: false
+          - name: taglineEn
+            label: 一句話介紹（英文）
+            hint: 沒填的話英文版會顯示中文
+            widget: string
+            required: false
           - name: about
-            label: 關於我（段落）
+            label: 關於我（中文段落）
             hint: 每一項是一個段落，留空就不顯示
+            widget: list
+            field: { name: paragraph, label: 段落, widget: text }
+            required: false
+          - name: aboutEn
+            label: 關於我（英文段落）
+            hint: 沒填的話英文版會顯示中文
             widget: list
             field: { name: paragraph, label: 段落, widget: text }
             required: false
@@ -56,6 +69,11 @@ collections:
           - name: contactEndpoint
             label: 聯絡表單網址（Formspree）
             hint: 例如 https://formspree.io/f/xxxxxx，留空就只顯示 Email 按鈕
+            widget: string
+            required: false
+          - name: googleVerification
+            label: Google Search Console 驗證碼
+            hint: 只貼 content="..." 引號裡面那串，例如 AbCdEf123...
             widget: string
             required: false
           - name: analytics
@@ -78,6 +96,36 @@ collections:
               - { name: avatarMaxSeconds, label: 闖進頭像框間隔（最長秒數）, hint: "最短和最長都填 0：只在第一次看到時演一次", widget: number, value_type: int, min: 0, default: 25 }
               - { name: cursorEffects, label: 滑鼠特效（背景光、卡片傾斜、按鈕磁吸）, widget: boolean, default: true }
 
+      - name: timeline
+        label: 經歷（證照、競賽、選手培訓）
+        file: src/data/timeline.json
+        format: json
+        fields:
+          - name: items
+            label: 經歷
+            hint: 由上到下顯示，最新的放最上面；可以拖曳調整順序
+            widget: list
+            summary: "{{date}} · {{title}}"
+            fields:
+              - { name: date, label: 時間, hint: "例如 2025 或 2023–2025", widget: string }
+              - name: type
+                label: 類型
+                widget: select
+                default: competition
+                options:
+                  - { label: 證照, value: certificate }
+                  - { label: 競賽, value: competition }
+                  - { label: 選手培訓, value: coaching }
+                  - { label: 學歷, value: education }
+                  - { label: 其他, value: other }
+              - { name: title, label: 標題（中文）, widget: string }
+              - { name: title_en, label: 標題（英文）, widget: string, required: false }
+              - { name: org, label: 單位／說明（中文）, widget: string, required: false }
+              - { name: org_en, label: 單位／說明（英文）, widget: string, required: false }
+              - { name: result, label: 成績（中文）, hint: "例如 個人組 第一名、合格", widget: string, required: false }
+              - { name: result_en, label: 成績（英文）, widget: string, required: false }
+              - { name: link, label: 連結, widget: string, required: false }
+
   # ---------- 作品 ----------
   - name: projects
     label: 作品
@@ -90,10 +138,17 @@ collections:
     summary: "{{order}} · {{title}}"
     sortable_fields: [order, title]
     fields:
-      - { name: title, label: 作品名稱, widget: string }
-      - { name: summary, label: 介紹, widget: text, required: false }
+      - { name: title, label: 作品名稱（中文）, widget: string }
+      - { name: title_en, label: 作品名稱（英文）, hint: "沒填的話英文版會顯示中文", widget: string, required: false }
+      - { name: summary, label: 介紹（中文）, widget: text, required: false }
+      - { name: summary_en, label: 介紹（英文）, widget: text, required: false }
       - name: tech
-        label: 標籤
+        label: 標籤（中文）
+        widget: list
+        field: { name: tag, label: 標籤, widget: string }
+        required: false
+      - name: tech_en
+        label: 標籤（英文）
         widget: list
         field: { name: tag, label: 標籤, widget: string }
         required: false

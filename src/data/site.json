@@ -1,9 +1,13 @@
 {
   "siteName": "Nerox",
   "ownerName": "Tingjung Lo",
+  "ownerNameZh": "羅定榮",
   "tagline": "",
+  "taglineEn": "",
   "about": [],
+  "aboutEn": [],
   "location": "Taiwan",
+  "locationZh": "台灣",
   "skills": [],
   "github": "https://github.com/Hankdragon",
   "email": "hank301645@gmail.com",
@@ -21,5 +25,6 @@
     "avatarMinSeconds": 12,
     "avatarMaxSeconds": 25,
     "cursorEffects": true
-  }
+  },
+  "googleVerification": ""
 }

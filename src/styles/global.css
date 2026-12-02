@@ -9,11 +9,12 @@
   --surface:     #FFFFFF;
   --border:      #E5E2D8;
   --text:        #141413;
-  --muted:       #73726C;
+  --muted:       #6A6963;
   --accent:      #C96442;
   --accent-ink:  #FFFFFF;
   --accent-soft: #F0EEE6;
-  --link:        #C96442;
+  --link:        #B65638;
+  --btn:         #B65638;
   --hl:          rgba(217, 119, 87, .26);
   --ok:          #4E7D52;
   --err:         #B5452F;
@@ -130,8 +131,8 @@ p { margin: 0 0 1em; }
   text-decoration: none; cursor: pointer; transition: transform .15s, background-color .15s, border-color .15s;
 }
 .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.btn-primary { background: var(--btn, var(--accent)); border-color: var(--btn, var(--accent)); color: #fff; }
+.btn-primary:hover { background: color-mix(in srgb, var(--btn, var(--accent)) 88%, #000); border-color: color-mix(in srgb, var(--btn, var(--accent)) 88%, #000); }
 .btn-danger { color: var(--err); }
 .btn-danger:hover { border-color: var(--err); }
 .btn-sm { padding: 6px 14px; font-size: .85rem; }
@@ -599,4 +600,49 @@ html.splash-out .splash-inner { transform: none; }
   86%  { transform: translate(-50%, 0) scale(1); }
   96%  { transform: translate(-260%, 0) rotate(-20deg); }
   100% { transform: translate(-260%, 0); }
+}
+
+/* =========================================================
+   經歷（時間軸）
+   ========================================================= */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; max-width: 760px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 10%, transparent)); border-radius: 2px; }
+.tl-item { position: relative; padding-bottom: 26px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: -28px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--glow); }
+.tl-date { font-family: var(--mono); font-size: .85rem; color: var(--link); font-weight: 600; margin: 0 0 8px; }
+.tl-card { padding: 18px 22px; }
+.tl-card h3 { font-size: 1.08rem; margin: 8px 0 4px; line-height: 1.45; }
+.tl-org { color: var(--muted); margin: 0 0 6px; font-size: .95rem; }
+.tl-result { margin: 0; font-weight: 700; }
+.tl-link { display: inline-block; margin-top: 10px; font-size: .9rem; font-weight: 700; color: var(--link); text-decoration: none; }
+.tl-link:hover { text-decoration: underline; }
+.tl-type { display: inline-block; font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .04em; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--accent-soft); color: var(--muted); }
+.tl-certificate { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--border)); }
+.tl-competition, .tl-coaching { color: var(--link); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+
+/* About Me：中文名 */
+.profile-alt { font-size: 1.05rem; color: var(--muted); letter-spacing: .2em; margin: -4px 0 10px; }
+
+/* 語言切換、導覽列工具 */
+.nav-tools { display: flex; align-items: center; gap: 10px; }
+.lang-switch { display: inline-grid; place-items: center; min-width: 44px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--accent-soft); font-size: .85rem; font-weight: 700; text-decoration: none; color: var(--text); }
+.lang-switch:hover { border-color: var(--accent); }
+
+/* 吉祥物可以用鍵盤選到 */
+.mascot-live[role="button"]:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 6px; border-radius: 50%; }
+
+.nf-actions { justify-content: center; }
+
+/* 手機：選單換到第二行，可以左右滑 */
+@media (max-width: 760px) {
+  .site-header .nav { flex-wrap: wrap; height: auto; padding: 10px 0 0; row-gap: 4px; }
+  .site-header .brand span { display: inline; }
+  .nav-tools { margin-left: auto; }
+  .site-header .nav-links { order: 3; width: 100%; margin: 0 -6px; padding: 2px 0 8px; overflow-x: auto; scrollbar-width: none; gap: 2px; }
+  .site-header .nav-links::-webkit-scrollbar { display: none; }
+  .site-header .nav-links a { padding: 6px 10px; font-size: .88rem; flex: none; }
+  .site-header .nav-links a[href$="#top"] { display: inline-block; }
+  #top, .section { scroll-margin-top: 110px; }
+  .hero.hero-center { min-height: calc(100svh - 104px); }
 }
