@@ -1,6 +1,6 @@
 ---
 /**
- * 起始畫面：每次開啟瀏覽器分頁只顯示一次（重新整理、換頁不會再出現）。
+ * 起始畫面：每次載入首頁都會顯示（重新整理也會），可點擊或按鍵略過。
  * 訪客設定「減少動態效果」或關閉 JavaScript 時不顯示。
  */
 import Mascot from './Mascot.astro';
@@ -10,7 +10,7 @@ import { site } from '../site.config';
   (function () {
     try {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce && !sessionStorage.getItem('nerox-splash')) document.documentElement.classList.add('splash');
+      if (!reduce) document.documentElement.classList.add('splash');
     } catch (e) {}
   })();
 </script>
@@ -34,6 +34,8 @@ import { site } from '../site.config';
     const lines: [string, string][] = [
       ['cmd', '$ ./start nerox'],
       ['ok', 'loading profile'],
+      ['ok', 'initializing theme'],
+      ['ok', 'waking up mascot'],
       ['ok', 'mounting projects'],
       ['ok', 'ready'],
     ];
@@ -44,7 +46,6 @@ import { site } from '../site.config';
       if (done) return;
       done = true;
       timers.forEach(clearTimeout);
-      try { sessionStorage.setItem('nerox-splash', '1'); } catch {}
       bar.style.width = '100%';
       root.classList.add('splash-out');
       setTimeout(() => root.classList.remove('splash', 'splash-out'), 520);
@@ -65,9 +66,9 @@ import { site } from '../site.config';
         }
         log.appendChild(p);
         bar.style.width = `${((i + 1) / lines.length) * 100}%`;
-      }, 300 + i * 360));
+      }, 500 + i * 520));
     });
-    timers.push(window.setTimeout(finish, 300 + lines.length * 360 + 380));
+    timers.push(window.setTimeout(finish, 500 + lines.length * 520 + 800));
 
     addEventListener('keydown', finish);
     splash.addEventListener('click', finish);
