@@ -85,7 +85,6 @@ if (!reduce) {
   // 點一下會跳，還會冒出小火花
   mascots.forEach((m) => {
     m.style.cursor = 'pointer';
-    if (m.classList.contains('hero-mascot')) return; // 首頁的吉祥物點了是甩鞭子（whip.ts）
     m.addEventListener('click', () => {
       m.classList.remove('boing');
       void m.offsetWidth;
