@@ -10,6 +10,11 @@ const hero = document.querySelector<HTMLElement>('.hero-center');
 const mascot = document.querySelector<HTMLElement>('.hero-center .hero-mascot');
 const title = document.querySelector<HTMLElement>('.hero-center .hero-title');
 
+const fx = (window as any).__NEROX_FX ?? {};
+const whipOn = fx.whip !== false;
+const minMs = (fx.whipMinSeconds ?? 15) * 1000;
+const maxMs = Math.max(minMs, (fx.whipMaxSeconds ?? 30) * 1000);
+
 if (!reduce && hero && mascot && title) {
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
@@ -151,7 +156,7 @@ if (!reduce && hero && mascot && title) {
     setTimeout(() => {
       if (heroVisible && document.visibilityState === 'visible') crack();
       scheduleRandom();
-    }, 15000 + Math.random() * 15000);
+    }, minMs + Math.random() * (maxMs - minMs));
   };
 
   // 點 Nerox：在點的位置被打一下
@@ -163,7 +168,7 @@ if (!reduce && hero && mascot && title) {
 
   // 進來先抽一次（等起始畫面結束）
   const root = document.documentElement;
-  const go = () => { setTimeout(crack, 700); scheduleRandom(); };
+  const go = () => { if (!whipOn) return; setTimeout(crack, 700); if (maxMs > 0) scheduleRandom(); };
   if (root.classList.contains('splash')) {
     const mo = new MutationObserver(() => {
       if (!root.classList.contains('splash')) { mo.disconnect(); go(); }

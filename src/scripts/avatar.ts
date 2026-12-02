@@ -6,7 +6,11 @@
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const avatar = document.querySelector<HTMLElement>('.avatar');
 
-if (!reduce && avatar) {
+const fx = (window as any).__NEROX_FX ?? {};
+const minMs = (fx.avatarMinSeconds ?? 12) * 1000;
+const maxMs = Math.max(minMs, (fx.avatarMaxSeconds ?? 25) * 1000);
+
+if (!reduce && avatar && fx.avatarIntruder !== false) {
   let visible = false;
   let started = false;
   let playing = false;
@@ -22,7 +26,7 @@ if (!reduce && avatar) {
   };
 
   const schedule = () => {
-    setTimeout(() => { play(); schedule(); }, 12000 + Math.random() * 13000);
+    setTimeout(() => { play(); schedule(); }, minMs + Math.random() * (maxMs - minMs));
   };
 
   new IntersectionObserver(([en]) => {
@@ -30,7 +34,7 @@ if (!reduce && avatar) {
     if (visible && !started) {
       started = true;
       setTimeout(play, 1200);
-      schedule();
+      if (maxMs > 0) schedule();
     }
   }, { threshold: 0.6 }).observe(avatar);
 }

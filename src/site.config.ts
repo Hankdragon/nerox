@@ -1,36 +1,36 @@
 /**
  * Nerox 網站設定
- * 改這個檔案就能改網站上的個人資料，存檔推上 GitHub 後會自動重新部署。
+ * 實際內容在 src/data/site.json，可以直接改，也可以在控制台（/nerox/admin/）修改。
  */
+import data from './data/site.json';
+
+const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : d);
+const fx = (data.effects ?? {}) as Partial<typeof data.effects>;
+
 export const site = {
-  siteName: 'Nerox',
-  ownerName: 'Tingjung Lo',
-  tagline: '', // 首頁名字下方的一句話，留空就不顯示
-
-  // 關於我：一個字串是一個段落
-  about: [] as string[],
-
-  location: 'Taiwan',
-  skills: [] as string[], // 例如 ['PHP', 'JavaScript']，留空就不顯示
-  github: 'https://github.com/Hankdragon',
-  email: 'hank301645@gmail.com',
-
-
-  /**
-   * 聯絡表單送出的網址。
-   * 留空：只顯示「寫信給我」按鈕（直接開啟 Email）。
-   * 想要網頁表單：到 https://formspree.io 免費註冊、建立表單，
-   * 把它給你的網址貼在這裡，例如 'https://formspree.io/f/abcdwxyz'。
-   */
-  contactEndpoint: '',
-
-  /**
-   * 流量統計（二選一，都留空就不統計）
-   * GoatCounter：到 https://www.goatcounter.com 免費註冊，填你選的代碼，例如 'nerox'
-   * Cloudflare Web Analytics：在 Cloudflare 後台新增網站後，填它給的 token
-   */
+  siteName: data.siteName || 'Nerox',
+  ownerName: data.ownerName || '',
+  tagline: data.tagline ?? '',
+  about: (data.about ?? []) as string[],
+  location: data.location ?? '',
+  skills: (data.skills ?? []) as string[],
+  github: data.github ?? '',
+  email: data.email ?? '',
+  contactEndpoint: data.contactEndpoint ?? '',
   analytics: {
-    goatcounter: '',
-    cloudflareToken: '',
+    goatcounter: data.analytics?.goatcounter ?? '',
+    cloudflareToken: data.analytics?.cloudflareToken ?? '',
+  },
+  effects: {
+    splash: fx.splash !== false,
+    whip: fx.whip !== false,
+    whipMinSeconds: num(fx.whipMinSeconds, 15),
+    whipMaxSeconds: Math.max(num(fx.whipMinSeconds, 15), num(fx.whipMaxSeconds, 30)),
+    avatarIntruder: fx.avatarIntruder !== false,
+    avatarMinSeconds: num(fx.avatarMinSeconds, 12),
+    avatarMaxSeconds: Math.max(num(fx.avatarMinSeconds, 12), num(fx.avatarMaxSeconds, 25)),
+    cursorEffects: fx.cursorEffects !== false,
   },
 };
+
+export type Effects = typeof site.effects;
