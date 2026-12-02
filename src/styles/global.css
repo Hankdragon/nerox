@@ -447,3 +447,67 @@ html.splash-out .splash-inner { transform: none; }
 .contact-box { max-width: 640px; }
 .contact-alt { margin: 12px 0 0; font-family: var(--mono); font-size: .85rem; color: var(--muted); }
 .contact-alt a { color: var(--link); }
+
+/* =========================================================
+   動態互動
+   ========================================================= */
+/* 活的吉祥物：眼睛 */
+.mascot-live { position: relative; display: block; line-height: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+.mascot-live .mascot { width: 100%; height: auto; }
+.mascot-live .eye { position: absolute; top: 31.62%; width: 7.92%; height: 12%; transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
+.mascot-live .eye-l { left: 30.97%; }
+.mascot-live .eye-r { left: 61.25%; }
+.mascot-live .eye i { display: block; width: 100%; height: 100%; border-radius: 50%; background: #53392A; transition: transform .07s ease; }
+.mascot-live.blink .eye i { transform: scaleY(.12); }
+
+/* 點一下會跳 */
+.mascot-live.boing { animation: boing .65s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes boing {
+  0%   { transform: translateY(0) scale(1); }
+  18%  { transform: translateY(6px) scale(1.1, .86); }
+  45%  { transform: translateY(-40px) scale(.94, 1.07); }
+  72%  { transform: translateY(0) scale(1.07, .93); }
+  100% { transform: translateY(0) scale(1); }
+}
+.spark { position: absolute; left: 50%; top: 28%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); pointer-events: none; animation: spark .7s ease-out forwards; }
+@keyframes spark { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--tx), var(--ty)) scale(.3); opacity: 0; } }
+
+/* 首頁：軌道和吉祥物跟著滑鼠微微移動 */
+.hero-center .orbit.o1 { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px); }
+.hero-center .orbit.o2 { translate: calc(var(--px, 0) * -26px) calc(var(--py, 0) * -26px); }
+.hero-center .orbit.o3 { translate: calc(var(--px, 0) * -38px) calc(var(--py, 0) * -38px); }
+.hero-center .hero-mascot { translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 12px); }
+.hero-center .orbit, .hero-center .hero-mascot { transition: translate .4s cubic-bezier(.2, .8, .3, 1); }
+
+/* 首頁大字：滑過時字母依序跳 */
+.hero-title span { display: inline-block; }
+.hero-title:hover span { animation: wave .55s ease calc(var(--i) * 60ms); }
+@keyframes wave { 0%, 100% { transform: none; } 40% { transform: translateY(-12px); color: var(--accent); } }
+
+/* 背景網格：滑鼠周圍亮起來 */
+.grid-spot {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center calc(0px - var(--sy, 0px));
+  -webkit-mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 75%);
+          mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 75%);
+}
+.grid-spot.on { opacity: 1; }
+
+/* 作品卡片：3D 傾斜 + 反光 */
+.project::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .16), transparent 45%);
+  opacity: 0; transition: opacity .25s;
+}
+.project.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); transition: transform .08s linear, box-shadow .2s, border-color .2s; }
+.project.tilt::after { opacity: 1; }
+
+/* 捲動進度條 */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 70; background: var(--accent); box-shadow: 0 0 8px var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* 選單：目前所在區塊 */
+.nav-links a[aria-current] { color: var(--text); background: var(--accent-soft); }
