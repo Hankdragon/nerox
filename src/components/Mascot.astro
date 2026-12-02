@@ -2,17 +2,25 @@
 /**
  * 吉祥物
  * alive：眼睛分開畫，會跟著滑鼠轉、會眨眼，點一下會跳（互動效果在 src/scripts/interactions.ts）
+ * interactive：可以用鍵盤（Tab 選到後按 Enter／空白鍵）讓它跳，讀屏會唸出 label
  */
 interface Props {
   class?: string;
   alt?: string;
   alive?: boolean;
+  interactive?: boolean;
+  label?: string;
 }
-const { class: className = '', alt = '', alive = false } = Astro.props;
+const { class: className = '', alt = '', alive = false, interactive = false, label = '' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const a11y = interactive
+  ? { role: 'button', tabindex: '0', 'aria-label': label || alt || 'Mascot' }
+  : alt
+    ? { role: 'img', 'aria-label': alt }
+    : { 'aria-hidden': 'true' };
 ---
 {alive ? (
-  <span class:list={['mascot-live', className]} data-mascot role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}>
+  <span class:list={['mascot-live', className]} data-mascot {...a11y}>
     <img class="mascot" src={`${base}/mascot-body.png`} width="720" height="642" alt="" decoding="async" draggable="false" />
     <span class="eye eye-l"><i></i></span>
     <span class="eye eye-r"><i></i></span>

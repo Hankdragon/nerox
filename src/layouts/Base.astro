@@ -4,24 +4,37 @@ import Mascot from '../components/Mascot.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Splash from '../components/Splash.astro';
 import { site } from '../site.config';
+import { type Lang, t, href, htmlLang, pick, BASE } from '../i18n';
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
   splash?: boolean;
+  /** 另一種語言的對應網址（有的話會顯示語言切換、加 hreflang） */
+  alt?: string;
+  /** 結構化資料（JSON-LD） */
+  jsonld?: Record<string, unknown>;
 }
-const { splash = false, title = `${site.siteName} — ${site.ownerName}`, description = site.tagline || `Personal website of ${site.ownerName}` } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const home = `${base}/`;
-const isHome = Astro.url.pathname.replace(/\/$/, '') === base;
+const { lang = 'en', splash = false, alt, jsonld } = Astro.props;
+const L = t(lang);
+const ownerDisplay = site.ownerNameZh ? (lang === 'zh' ? `${site.ownerName}（${site.ownerNameZh}）` : `${site.ownerName} (${site.ownerNameZh})`) : site.ownerName;
+const title = Astro.props.title ?? `${site.siteName} — ${ownerDisplay}`;
+const description = Astro.props.description ?? (pick(lang, site.tagline, site.taglineEn) || L.personalSite(ownerDisplay));
+const home = href(lang);
+const isHome = Astro.url.pathname.replace(/\/$/, '') === home.replace(/\/$/, '');
 const link = (hash: string) => (isHome ? hash : `${home}${hash}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`${base}/og.png`, Astro.site);
+const altUrl = alt ? new URL(alt, Astro.site) : undefined;
+const enUrl = lang === 'en' ? canonical : altUrl;
+const zhUrl = lang === 'zh' ? canonical : altUrl;
+const ogImage = new URL(`${BASE}/og.png`, Astro.site);
 const gc = /^[a-z0-9-]+$/i.test(site.analytics.goatcounter) ? site.analytics.goatcounter : '';
 const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.analytics.cloudflareToken : '';
+const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.googleVerification : '';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang(lang)}>
 <head>
   <script is:inline>
     (function () { try { var t = localStorage.getItem('nerox-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
@@ -32,9 +45,20 @@ const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.an
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {enUrl && zhUrl && (
+    <>
+      <link rel="alternate" hreflang="en" href={enUrl} />
+      <link rel="alternate" hreflang="zh-Hant" href={zhUrl} />
+      <link rel="alternate" hreflang="x-default" href={enUrl} />
+    </>
+  )}
+  {gv && <meta name="google-site-verification" content={gv} />}
+  <link rel="sitemap" href={`${BASE}/sitemap-index.xml`} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.siteName} />
+  <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
@@ -44,26 +68,34 @@ const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.an
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" href={`${base}/favicon.png`} type="image/png" />
-  <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+  <link rel="icon" href={`${BASE}/favicon.png`} type="image/png" />
+  <link rel="apple-touch-icon" href={`${BASE}/apple-touch-icon.png`} />
+  <link rel="preload" href={`${BASE}/mascot-body.png`} as="image" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   {gc && <script is:inline async data-goatcounter={`https://${gc}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   {cfToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
 </head>
 <body>
   {splash && site.effects.splash && <Splash />}
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{L.skip}</a>
   <div class="tech-bg" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href={home}><Mascot class="brand-mascot" /><span>{site.siteName}</span></a>
-      <nav class="nav-links" aria-label="Main">
-        <a href={link('#top')}>Home</a>
-        <a href={link('#about')}>About Me</a>
-        <a href={link('#projects')}>Projects</a>
-        <a href={link('#contact')}>Contact</a>
+      <a class="brand" href={home} aria-label={`${site.siteName} — ${L.nav.home}`}><Mascot class="brand-mascot" /><span>{site.siteName}</span></a>
+      <nav class="nav-links" aria-label={L.navMain}>
+        <a href={link('#top')}>{L.nav.home}</a>
+        <a href={link('#about')}>{L.nav.about}</a>
+        <a href={link('#timeline')}>{L.nav.timeline}</a>
+        <a href={link('#projects')}>{L.nav.projects}</a>
+        <a href={link('#contact')}>{L.nav.contact}</a>
       </nav>
-      <ThemeSwitch />
+      <div class="nav-tools">
+        {alt && (
+          <a class="lang-switch" href={alt} hreflang={lang === 'en' ? 'zh-Hant' : 'en'} lang={lang === 'en' ? 'zh-Hant' : 'en'} aria-label={L.langSwitchLabel} data-lang-to={lang === 'en' ? 'zh' : 'en'}>{L.langSwitch}</a>
+        )}
+        <ThemeSwitch lang={lang} />
+      </div>
     </div>
   </header>
 
@@ -73,7 +105,7 @@ const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.an
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName}</p>
+      <p>© {new Date().getFullYear()} {ownerDisplay} · {site.siteName}</p>
       <div class="footer-links">
         {site.github && <a href={site.github} target="_blank" rel="noopener">GitHub</a>}
         {site.email && <a href={`mailto:${site.email}`}>Email</a>}

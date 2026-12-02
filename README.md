@@ -2,13 +2,13 @@
 
 Tingjung Lo 的個人網站，用 [Astro](https://astro.build) 做成靜態網站，透過 GitHub Actions 自動部署到 GitHub Pages。
 
-網址：https://hankdragon.github.io/nerox/
+網址：https://hankdragon.github.io/nerox/ （英文）、https://hankdragon.github.io/nerox/zh/ （中文）
 
 ## 控制台（不用改程式碼）
 
 網址：https://hankdragon.github.io/nerox/admin/
 
-在控制台可以改個人資料、新增／編輯作品（含上傳封面圖），以及開關起始畫面、甩鞭子、頭像彩蛋、滑鼠特效，並調整它們出現的間隔。按「Save」後會直接提交到這個 repo，網站一兩分鐘後自動更新。
+在控制台可以改個人資料、經歷（證照、競賽、選手培訓）、新增／編輯作品（含上傳封面圖），以及開關起始畫面、甩鞭子、頭像彩蛋、滑鼠特效，並調整它們出現的間隔。大部分欄位都有中文和英文兩格，英文沒填的話英文版會顯示中文。按「Save」後會直接提交到這個 repo，網站一兩分鐘後自動更新。
 
 ### 第一次登入：建立 GitHub 權杖
 
@@ -28,6 +28,8 @@ Tingjung Lo 的個人網站，用 [Astro](https://astro.build) 做成靜態網�
 | 想改什麼 | 改哪個檔案 |
 | --- | --- |
 | 名字、一句話介紹、關於我、技能、GitHub、Email、特效開關 | `src/data/site.json` |
+| 經歷（證照、競賽、選手培訓） | `src/data/timeline.json` |
+| 介面文字（中英） | `src/i18n.ts` |
 | 新增／修改作品 | `src/content/projects/` 裡的 `.md` 檔 |
 | 作品封面圖 | 放到 `public/projects/`，再在作品檔寫 `image: 檔名.png` |
 | 吉祥物、網站小圖示、分享預覽圖 | `public/mascot.png`、`public/favicon.png`、`public/og.png` |
@@ -69,6 +71,15 @@ order: 2
 
 - **GoatCounter**：到 [goatcounter.com](https://www.goatcounter.com) 免費註冊，填你選的代碼（例如 `nerox`）
 - **Cloudflare Web Analytics**：在 Cloudflare 後台新增網站，填它給的 token
+
+### Google 搜尋（Search Console）
+
+網站已經有網站地圖（`/nerox/sitemap-index.xml`）、中英文對應標記和個人結構化資料。要讓 Google 更快收錄：
+
+1. 打開 https://search.google.com/search-console ，新增資源，選「網址前置字元」，填 `https://hankdragon.github.io/nerox/`
+2. 驗證方式選「HTML 標記」，複製 `content="..."` 引號裡那串
+3. 貼到控制台「網站設定 → Google Search Console 驗證碼」並儲存，等網站更新後回去按「驗證」
+4. 驗證成功後，在左邊「Sitemap」填 `sitemap-index.xml` 提交
 
 ### 分享預覽圖
 

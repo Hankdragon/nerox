@@ -41,6 +41,15 @@ const setActive = () => {
 addEventListener('scroll', setActive, { passive: true });
 setActive();
 
+// 減少動態效果時吉祥物不會跳，就不要讓鍵盤選到它
+if (reduce) {
+  document.querySelectorAll<HTMLElement>('[data-mascot][role="button"]').forEach((m) => {
+    m.removeAttribute('role');
+    m.removeAttribute('tabindex');
+    m.setAttribute('aria-hidden', 'true');
+  });
+}
+
 if (!reduce) {
   /* ---------- 吉祥物 ---------- */
   const mascots = [...document.querySelectorAll<HTMLElement>('[data-mascot]')];
@@ -102,6 +111,10 @@ if (!reduce) {
       }
     });
     m.addEventListener('animationend', (e) => { if (e.animationName === 'boing') m.classList.remove('boing'); });
+    // 鍵盤：Enter 或空白鍵也能讓它跳
+    m.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.click(); }
+    });
   });
 
   /* ---------- 標題解碼動畫 ---------- */
