@@ -38,7 +38,10 @@ const endpoint = safeUrl(site.contactEndpoint);
         <span class="avatar-ring"><i></i></span>
         <div class="avatar-frame">
           <img class="avatar-img" src={`${base}/avatar.webp`} width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false" />
-          <Mascot class="avatar-mascot" alive />
+          <div class="avatar-intruder">
+            <img class="avatar-side" src={`${base}/mascot-side.png`} width="438" height="554" alt="" decoding="async" draggable="false" />
+            <Mascot class="avatar-mascot" alive />
+          </div>
         </div>
       </div>
       <div class="profile-info">
