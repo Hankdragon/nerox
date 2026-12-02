@@ -370,8 +370,8 @@ html.splash .splash-screen {
   background-position: center;
   cursor: pointer;
   transition: opacity .5s ease, visibility .5s;
-  /* 萬一程式沒跑完，8 秒後自動消失 */
-  animation: splash-fallback .5s ease 8s forwards;
+  /* 萬一程式沒跑完，5 秒後自動消失 */
+  animation: splash-fallback .5s ease 5s forwards;
 }
 html.splash body { overflow: hidden; }
 html.splash-out .splash-screen { opacity: 0; visibility: hidden; }
@@ -392,7 +392,7 @@ html.splash-out .splash-inner { transform: scale(1.04); }
 .splash-bar { width: 240px; height: 3px; margin-top: 10px; border-radius: 3px; background: var(--border); overflow: hidden; }
 .splash-bar span { display: block; width: 0; height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width .35s ease; }
 
-.splash-skip { position: absolute; bottom: 28px; margin: 0; font-size: .8rem; color: var(--muted); opacity: .7; animation: splash-fade .5s ease 1s both; }
+.splash-skip { position: absolute; bottom: 28px; margin: 0; font-family: var(--mono); font-size: .75rem; color: var(--muted); opacity: .7; animation: splash-fade .5s ease .6s both; }
 
 /* 起始畫面：卡頓 → 衝刺 */
 .splash-bar span { transition: width .55s cubic-bezier(.3, .8, .4, 1); }
@@ -442,3 +442,8 @@ html.splash-out .splash-inner { transform: none; }
 .profile .about-text { max-width: 40em; margin-top: 14px; }
 .profile .tags { margin-top: 14px; }
 .profile .actions { margin-top: 22px; }
+
+/* Contact：單一卡片 */
+.contact-box { max-width: 640px; }
+.contact-alt { margin: 12px 0 0; font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.contact-alt a { color: var(--link); }
