@@ -12,16 +12,34 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 
 const github = safeUrl(site.github);
-const ghUser = github ? github.replace(/\/+$/, '').split('/').pop() : '';
 const endpoint = safeUrl(site.contactEndpoint);
 ---
 <Base splash>
-  <!-- Hero -->
-  <section class="hero wrap" id="top">
-    <div class="hero-text">
+  <!-- Home -->
+  <section class="hero hero-center wrap" id="top">
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit o1"></div>
+      <div class="orbit o2"><span></span></div>
+      <div class="orbit o3"><span></span></div>
+      <Mascot class="hero-mascot" />
+    </div>
+    <h1 class="hero-title">{site.siteName}</h1>
+    <a class="scroll-cue" href="#about">About Me <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <!-- About Me -->
+  <section id="about" class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow">01 · about</p>
+      <h2>關於我</h2>
+    </div>
+    <div class="profile">
       <p class="prompt" aria-hidden="true"><span class="prompt-path">~/{site.siteName.toLowerCase()}</span> <span class="prompt-sign">$</span> whoami</p>
-      <h1><span class="hl">{site.ownerName}</span></h1>
-      {site.tagline && <p class="lead"><span data-typed>{site.tagline}</span><span class="caret" aria-hidden="true"></span></p>}
+      <p class="profile-name"><span class="hl">{site.ownerName}</span></p>
+      {site.location && <p class="profile-meta"><span class="k">location</span>: {site.location}</p>}
+      {site.tagline && <p class="lead">{site.tagline}</p>}
+      {site.about.length > 0 && <div class="about-text">{site.about.map((p) => <p>{p}</p>)}</div>}
+      {site.skills.length > 0 && <ul class="tags">{site.skills.map((t) => <li>{t}</li>)}</ul>}
       <div class="actions">
         {site.email && (
           <a class="btn btn-primary" href={`mailto:${site.email}`}>
@@ -36,40 +54,6 @@ const endpoint = safeUrl(site.contactEndpoint);
           </a>
         )}
       </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orbit o1"></div>
-      <div class="orbit o2"><span></span></div>
-      <div class="orbit o3"><span></span></div>
-      <Mascot class="hero-mascot" />
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="section wrap">
-    <div class="section-head">
-      <p class="eyebrow">01 · about</p>
-      <h2>關於我</h2>
-    </div>
-    <div class:list={['about-grid', { solo: site.about.length === 0 }]}>
-      {site.about.length > 0 && (
-        <div class="about-text">
-          {site.about.map((p) => <p>{p}</p>)}
-        </div>
-      )}
-      <aside class="card about-card">
-        <dl>
-          {site.location && (<><dt>所在地</dt><dd>{site.location}</dd></>)}
-          {site.email && (<><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>)}
-          {github && (<><dt>GitHub</dt><dd><a href={github} target="_blank" rel="noopener">@{ghUser}</a></dd></>)}
-        </dl>
-        {site.skills.length > 0 && (
-          <>
-            <p class="card-label">技能</p>
-            <ul class="tags">{site.skills.map((s) => <li>{s}</li>)}</ul>
-          </>
-        )}
-      </aside>
     </div>
   </section>
 
@@ -190,7 +174,7 @@ const endpoint = safeUrl(site.contactEndpoint);
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       }
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll<HTMLElement>('.section-head, .about-grid > *, .project, .contact-grid > *, .empty').forEach((t, n) => {
+    document.querySelectorAll<HTMLElement>('.section-head, .profile, .project, .contact-grid > *, .empty').forEach((t, n) => {
       t.classList.add('reveal');
       t.style.transitionDelay = `${(n % 3) * 80}ms`;
       io.observe(t);

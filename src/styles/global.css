@@ -253,8 +253,8 @@ body { position: relative; }
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 44px 44px;
   background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 20%, #000 30%, transparent 75%);
-          mask-image: radial-gradient(ellipse 80% 70% at 70% 20%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
 }
 .site-header { background: color-mix(in srgb, var(--bg) 70%, transparent); }
 
@@ -418,3 +418,27 @@ html.splash-out .splash-inner { transform: scale(1.04); }
 .splash-screen.dash .splash-bar { opacity: 0; transition: opacity .25s ease .05s; }
 html.splash-out .splash-inner { transform: none; }
 .splash-screen.dash .splash-name { animation: none; }
+
+/* =========================================================
+   Home：置中的吉祥物；About Me：個人資料
+   ========================================================= */
+.hero.hero-center {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 4px;
+  min-height: calc(100svh - 66px); padding: 24px 0 48px;
+}
+.hero-center .hero-art { width: min(440px, 84vw); aspect-ratio: 1; min-height: 0; order: 0; }
+.hero-center .hero-mascot { width: 56%; }
+.hero-title { font-size: clamp(2.6rem, 7vw, 4rem); margin: 6px 0 10px; letter-spacing: .01em; }
+.scroll-cue { font-family: var(--mono); font-size: .85rem; color: var(--muted); text-decoration: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.scroll-cue:hover { color: var(--text); border-color: var(--accent); }
+.scroll-cue span { display: inline-block; animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+.profile .prompt { margin-top: 0; }
+.profile-name { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.2; margin: 0 0 10px; }
+.profile-meta { font-family: var(--mono); font-size: .92rem; color: var(--muted); margin: 0 0 6px; }
+.profile-meta .k { color: var(--accent); }
+.profile .about-text { max-width: 40em; margin-top: 14px; }
+.profile .tags { margin-top: 14px; }
+.profile .actions { margin-top: 22px; }
