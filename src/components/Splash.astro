@@ -17,7 +17,7 @@ import { site } from '../site.config';
 
 <div class="splash-screen" id="splash" aria-hidden="true">
   <div class="splash-inner">
-    <Mascot class="splash-mascot" />
+    <div class="splash-runner"><Mascot class="splash-mascot" /></div>
     <p class="splash-name">{site.siteName}</p>
     <div class="splash-log" id="splash-log"></div>
     <div class="splash-bar"><span id="splash-bar"></span></div>
@@ -31,44 +31,60 @@ import { site } from '../site.config';
     const splash = document.getElementById('splash')!;
     const log = document.getElementById('splash-log')!;
     const bar = document.getElementById('splash-bar')!;
-    const lines: [string, string][] = [
-      ['cmd', '$ ./start nerox'],
-      ['ok', 'loading profile'],
-      ['ok', 'initializing theme'],
-      ['ok', 'waking up mascot'],
-      ['ok', 'mounting projects'],
-      ['ok', 'ready'],
-    ];
     const timers: number[] = [];
     let done = false;
+    const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
 
+    // 游標：卡住的時候在最後一行閃
+    const cursor = document.createElement('p');
+    cursor.className = 'splash-cursor';
+    cursor.textContent = '_';
+
+    const addLine = (kind: 'cmd' | 'ok', text: string) => {
+      const p = document.createElement('p');
+      if (kind === 'ok') {
+        const tag = document.createElement('span');
+        tag.className = 'ok';
+        tag.textContent = '[ ok ] ';
+        p.append(tag, text);
+      } else {
+        p.className = 'cmd';
+        p.textContent = text;
+      }
+      log.insertBefore(p, cursor.parentNode ? cursor : null);
+    };
+    const setBar = (pct: number) => { bar.style.width = `${pct}%`; };
+
+    // 結束：吉祥物往右衝出去，畫面淡出
     const finish = () => {
       if (done) return;
       done = true;
       timers.forEach(clearTimeout);
-      bar.style.width = '100%';
-      root.classList.add('splash-out');
-      setTimeout(() => root.classList.remove('splash', 'splash-out'), 520);
       removeEventListener('keydown', finish);
+      splash.classList.add('rush');
+      setBar(100);
+      splash.classList.add('dash');
+      setTimeout(() => root.classList.add('splash-out'), 330);
+      setTimeout(() => root.classList.remove('splash', 'splash-out'), 850);
     };
 
-    lines.forEach(([kind, text], i) => {
-      timers.push(window.setTimeout(() => {
-        const p = document.createElement('p');
-        if (kind === 'ok') {
-          const tag = document.createElement('span');
-          tag.className = 'ok';
-          tag.textContent = '[ ok ] ';
-          p.append(tag, text);
-        } else {
-          p.className = 'cmd';
-          p.textContent = text;
-        }
-        log.appendChild(p);
-        bar.style.width = `${((i + 1) / lines.length) * 100}%`;
-      }, 500 + i * 520));
+    // 前段：慢慢跑、卡住好幾次
+    at(400,  () => { addLine('cmd', '$ ./start nerox'); log.appendChild(cursor); setBar(5); });
+    at(1150, () => { addLine('ok', 'loading profile'); setBar(12); });
+    at(1750, () => setBar(14));                       // 卡
+    at(2350, () => { addLine('ok', 'initializing theme'); setBar(21); });
+    at(2950, () => setBar(23));                       // 又卡
+
+    // 後段：一口氣衝完
+    at(3500, () => {
+      cursor.remove();
+      splash.classList.add('rush');
+      addLine('ok', 'waking up mascot');
+      setBar(100);
     });
-    timers.push(window.setTimeout(finish, 500 + lines.length * 520 + 800));
+    at(3580, () => addLine('ok', 'mounting projects'));
+    at(3660, () => addLine('ok', 'ready'));
+    at(3900, finish);
 
     addEventListener('keydown', finish);
     splash.addEventListener('click', finish);
