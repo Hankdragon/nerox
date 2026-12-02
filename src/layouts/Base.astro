@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import Mascot from '../components/Mascot.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+import { site } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = `${site.siteName} — ${site.ownerName}`, description = site.tagline } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
+const isHome = Astro.url.pathname.replace(/\/$/, '') === base;
+const link = (hash: string) => (isHome ? hash : `${home}${hash}`);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`${base}/mascot.png`, Astro.site);
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <script is:inline>
+    (function () { try { var t = localStorage.getItem('nerox-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href={`${base}/favicon.png`} type="image/png" />
+  <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <div class="tech-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href={home}><Mascot class="brand-mascot" /><span>{site.siteName}</span></a>
+      <nav class="nav-links" aria-label="主選單">
+        <a href={link('#top')}>Home</a>
+        <a href={link('#about')}>About Me</a>
+        <a href={link('#projects')}>Projects</a>
+        <a href={link('#contact')}>Contact</a>
+      </nav>
+      <ThemeSwitch />
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName} <span class="build">// built with Astro</span></p>
+      <div class="footer-links">
+        {site.github && <a href={site.github} target="_blank" rel="noopener">GitHub</a>}
+        {site.email && <a href={`mailto:${site.email}`}>Email</a>}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

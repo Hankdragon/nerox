@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  alt?: string;
+}
+const { class: className = '', alt = '' } = Astro.props;
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/mascot.png`;
+---
+<img
+  class:list={['mascot', className]}
+  src={src}
+  width="322"
+  height="285"
+  alt={alt}
+  aria-hidden={alt === '' ? 'true' : undefined}
+  decoding="async"
+  draggable="false"
+/>

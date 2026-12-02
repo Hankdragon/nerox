@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import { site } from '../site.config';
+const home = import.meta.env.BASE_URL;
+---
+<Base title={`找不到頁面 · ${site.siteName}`}>
+  <section class="wrap not-found">
+    <Mascot class="nf-mascot" />
+    <p class="prompt"><span class="prompt-path">~/{site.siteName.toLowerCase()}</span> <span class="prompt-sign">$</span> cd ./this-page</p>
+    <p class="nf-code">404: no such file or directory</p>
+    <h1>這個頁面不存在</h1>
+    <p class="muted">可能是網址打錯了，或頁面已經搬走。</p>
+    <a class="btn btn-primary" href={home}>回到首頁</a>
+  </section>
+</Base>
