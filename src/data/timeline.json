@@ -1,37 +1,3 @@
 {
-  "items": [
-    {
-      "date": "2025",
-      "type": "coaching",
-      "title": "台中市國中技藝競賽 電機電子職群",
-      "title_en": "Taichung Junior High Vocational Skills Competition — Electrical & Electronics",
-      "org": "光明國中 選手培訓",
-      "org_en": "Coached students at Guangming Junior High",
-      "result": "個人組 第二名",
-      "result_en": "Individual event: 2nd place",
-      "link": "https://github.com/Hankdragon/junior-high-electrical-electronics-competition"
-    },
-    {
-      "date": "2024",
-      "type": "coaching",
-      "title": "台中市國中技藝競賽 電機電子職群",
-      "title_en": "Taichung Junior High Vocational Skills Competition — Electrical & Electronics",
-      "org": "豐東國中 選手培訓",
-      "org_en": "Coached students at Fengdong Junior High",
-      "result": "個人組 第一名",
-      "result_en": "Individual event: 1st place",
-      "link": "https://github.com/Hankdragon/junior-high-electrical-electronics-competition"
-    },
-    {
-      "date": "2023–2025",
-      "type": "coaching",
-      "title": "台中市國中技藝競賽 電機電子職群",
-      "title_en": "Taichung Junior High Vocational Skills Competition — Electrical & Electronics",
-      "org": "清水國中（母校）選手培訓",
-      "org_en": "Coached students at Qingshui Junior High (my alma mater)",
-      "result": "個人組 第一名～佳作、團體組 第四名～佳作",
-      "result_en": "Individual: 1st place to Honorable Mention · Team: 4th place to Honorable Mention",
-      "link": "https://github.com/Hankdragon/junior-high-electrical-electronics-competition"
-    }
-  ]
+  "items": []
 }

@@ -109,12 +109,16 @@ let sec = 0;
   </section>
 
   <!-- Experience -->
-  {timeline.length > 0 && (
-    <section id="timeline" class="section wrap" aria-labelledby="h-timeline">
+  <section id="timeline" class="section wrap" aria-labelledby="h-timeline">
       <div class="section-head">
         <p class="eyebrow" aria-hidden="true">{n(++sec)} · {L.eyebrow.timeline}</p>
         <h2 id="h-timeline">{L.h.timeline}</h2>
       </div>
+      {timeline.length === 0 ? (
+        <div class="empty card tl-empty">
+          <p>{L.timelineEmpty}</p>
+        </div>
+      ) : (
       <ol class="timeline">
         {timeline.map((item) => {
           const link = safeUrl(item.link);
@@ -134,8 +138,8 @@ let sec = 0;
           );
         })}
       </ol>
-    </section>
-  )}
+      )}
+  </section>
 
   <!-- Projects -->
   <section id="projects" class="section wrap" aria-labelledby="h-projects">

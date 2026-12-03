@@ -646,3 +646,6 @@ html.splash-out .splash-inner { transform: none; }
   #top, .section { scroll-margin-top: 110px; }
   .hero.hero-center { min-height: calc(100svh - 104px); }
 }
+
+.tl-empty { max-width: 760px; padding: 28px 24px; }
+.tl-empty p { margin: 0; }
