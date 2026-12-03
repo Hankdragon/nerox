@@ -7,5 +7,5 @@ tech: [HC-05 藍牙, Arduino, VB 2010, 硬體裝修]
 tech_en: [HC-05 Bluetooth, Arduino, VB 2010, Hardware Repair]
 repo: https://github.com/Hankdragon/computer-hardware-repair-level-b
 image: hardware-repair.webp
-order: 2
+order: 3
 ---

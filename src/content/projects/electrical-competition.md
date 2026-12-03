@@ -7,5 +7,5 @@ tech: [電機電子, 焊接, 555 多諧振盪器]
 tech_en: [Electronics, Soldering, 555 Multivibrator]
 repo: https://github.com/Hankdragon/junior-high-electrical-electronics-competition
 image: electrical-competition.webp
-order: 1
+order: 2
 ---
