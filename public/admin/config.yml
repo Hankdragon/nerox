@@ -38,6 +38,7 @@ collections:
           - { name: locationZh, label: 所在地（中文）, widget: string, required: false }
           - { name: email, label: Email, widget: string, required: false }
           - { name: github, label: GitHub 網址, widget: string, required: false }
+          - { name: discord, label: Discord 邀請連結, hint: "例如 https://discord.gg/xxxx，留空就不顯示", widget: string, required: false }
           - name: tagline
             label: 一句話介紹（中文）
             hint: 顯示在 About Me 名字下方，留空就不顯示

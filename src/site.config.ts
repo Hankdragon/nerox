@@ -23,6 +23,7 @@ export const site = {
   locationZh: str(data.locationZh),
   skills: list(data.skills),
   github: str(data.github),
+  discord: str((data as Record<string, unknown>).discord),
   email: str(data.email),
   contactEndpoint: str(data.contactEndpoint),
   googleVerification: str(data.googleVerification),
