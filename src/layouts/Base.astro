@@ -121,6 +121,7 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
       <p>© {new Date().getFullYear()} {ownerDisplay} · {site.siteName}</p>
       <div class="footer-links">
         {site.github && <a href={site.github} target="_blank" rel="noopener">GitHub</a>}
+        {/^https?:\/\//i.test(site.discord) && <a href={site.discord} target="_blank" rel="noopener">Discord</a>}
         {site.email && <a href={`mailto:${site.email}`}>Email</a>}
       </div>
     </div>
