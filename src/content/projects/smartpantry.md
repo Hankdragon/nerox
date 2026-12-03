@@ -7,5 +7,5 @@ tech: [PHP 8, MySQL, Azure OpenAI, PWA]
 tech_en: [PHP 8, MySQL, Azure OpenAI, PWA]
 url: https://smartpantry.imi.tw/
 image: smartpantry.webp
-order: 1
+order: 3
 ---
