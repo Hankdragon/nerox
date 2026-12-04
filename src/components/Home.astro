@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import Mascot from './Mascot.astro';
 import { site, timeline } from '../site.config';
 import { type Lang, t, href, pick, BASE } from '../i18n';
+import { existsSync } from 'node:fs';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -15,6 +16,15 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
 
 const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : '');
 const imageSrc = (img?: string) => (!img ? '' : /^https?:\/\//i.test(img) ? img : `${BASE}/projects/${img.split('/').pop()}`);
+// 有小尺寸版本（檔名-640.webp、檔名-960.webp）就讓手機載小圖
+const imageSrcset = (img?: string) => {
+  if (!img || /^https?:\/\//i.test(img)) return undefined;
+  const file = img.split('/').pop()!;
+  const m = file.match(/^(.*)\.webp$/i);
+  if (!m || !existsSync(`public/projects/${m[1]}-640.webp`)) return undefined;
+  const mid = existsSync(`public/projects/${m[1]}-960.webp`) ? `, ${BASE}/projects/${m[1]}-960.webp 960w` : '';
+  return `${BASE}/projects/${m[1]}-640.webp 640w${mid}, ${BASE}/projects/${file} 1200w`;
+};
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
@@ -61,7 +71,7 @@ let sec = 0;
       <div class="orbit o1" aria-hidden="true"></div>
       <div class="orbit o2" aria-hidden="true"><span></span></div>
       <div class="orbit o3" aria-hidden="true"><span></span></div>
-      <Mascot class="hero-mascot" alive interactive label={L.mascotLabel} />
+      <Mascot class="hero-mascot" alive interactive label={L.mascotLabel} sizes="(max-width: 760px) 48vw, 250px" priority />
     </div>
     <h1 class="hero-title" aria-label={site.siteName}>{[...site.siteName].map((c, i) => <span aria-hidden="true" style={`--i:${i}`}>{c}</span>)}</h1>
     <a class="scroll-cue" href="#about">{L.aboutCue} <span aria-hidden="true">↓</span></a>
@@ -80,7 +90,7 @@ let sec = 0;
           <img class="avatar-img" src={`${BASE}/avatar.webp`} width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false" />
           <div class="avatar-intruder">
             <img class="avatar-side" src={`${BASE}/mascot-side.png`} width="438" height="554" alt="" loading="lazy" decoding="async" draggable="false" />
-            <Mascot class="avatar-mascot" alive />
+            <Mascot class="avatar-mascot" alive sizes="124px" />
           </div>
         </div>
       </div>
@@ -156,7 +166,7 @@ let sec = 0;
     </div>
     {projects.length === 0 ? (
       <div class="empty card">
-        <Mascot class="empty-mascot" alive />
+        <Mascot class="empty-mascot" alive sizes="140px" />
         <p>{L.projectsEmpty}</p>
         {github && <a class="btn" href={github} target="_blank" rel="noopener">{L.visitGithub}</a>}
       </div>
@@ -173,7 +183,7 @@ let sec = 0;
           return (
             <article class="card project" lang={contentLang !== (lang === 'zh' ? 'zh-Hant' : 'en') ? contentLang : undefined}>
               <div class="project-thumb">
-                {img ? <img src={img} alt="" loading="lazy" decoding="async" width="1200" height="675" /> : <span class="thumb-letter" aria-hidden="true">{title.slice(0, 1)}</span>}
+                {img ? <img src={img} srcset={imageSrcset(p.image)} sizes="(max-width: 700px) 92vw, 340px" alt="" loading="lazy" decoding="async" width="1200" height="675" /> : <span class="thumb-letter" aria-hidden="true">{title.slice(0, 1)}</span>}
               </div>
               <div class="project-body">
                 <h3>{title}</h3>
@@ -215,7 +225,7 @@ let sec = 0;
           </form>
           {site.email && <p class="contact-alt">{L.formOr} <a href={`mailto:${site.email}`}>{site.email}</a></p>}
           <div class="card notice notice-ok" id="contact-ok" role="status" hidden>
-            <Mascot class="notice-mascot" alive />
+            <Mascot class="notice-mascot" alive sizes="90px" />
             <div>
               <h3>{L.formOkTitle}</h3>
               <p>{L.formOkText}</p>
@@ -226,7 +236,7 @@ let sec = 0;
         <div class="card mail-card">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>new_message.txt</span></div>
           <div class="mail-body">
-            <Mascot class="notice-mascot" alive interactive label={L.mascotLabel} />
+            <Mascot class="notice-mascot" alive interactive label={L.mascotLabel} sizes="90px" />
             <div>
               <p class="mail-addr">{site.email}</p>
               <div class="actions">

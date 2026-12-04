@@ -92,7 +92,6 @@ if (!reduce && hero && mascot && title) {
     hero.classList.add('whipping');
 
     // 眼睛盯著 Nerox
-    const g0 = geom();
     const mr = mascot.getBoundingClientRect();
     mascot.style.setProperty('--ex', `${(mr.width * 0.012).toFixed(1)}px`);
     mascot.style.setProperty('--ey', `${(mr.width * 0.03).toFixed(1)}px`);
@@ -104,9 +103,10 @@ if (!reduce && hero && mascot && title) {
 
     mascot.classList.add('whip-windup');
 
+    const g = geom(); // 甩鞭期間位置不變，只量一次，避免每個畫面都強迫瀏覽器重排
     const frame = (now: number) => {
       const el = now - start;
-      const { hand, target, s } = geom();
+      const { hand, target, s } = g;
       const up: P = { x: hand.x - 70 * s, y: hand.y - 150 * s };       // 往後上方甩起
       const upCtrl: P = { x: hand.x + 55 * s, y: hand.y - 175 * s };
       const mid: P = lp(hand, target, 0.5);
@@ -145,7 +145,6 @@ if (!reduce && hero && mascot && title) {
       }
       requestAnimationFrame(frame);
     };
-    void g0;
     requestAnimationFrame(frame);
   };
 

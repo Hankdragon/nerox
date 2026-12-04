@@ -8,6 +8,7 @@ export default defineConfig({
   site: 'https://hankdragon.github.io',
   base: '/nerox',
   trailingSlash: 'ignore',
+  build: { inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-Hant' } },

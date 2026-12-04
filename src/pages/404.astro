@@ -6,7 +6,7 @@ import { ui, href } from '../i18n';
 ---
 <Base title={`Page not found · ${site.siteName}`} description={ui.en.nfText}>
   <section class="wrap not-found">
-    <Mascot class="nf-mascot" alive interactive label={ui.en.mascotLabel} />
+    <Mascot class="nf-mascot" alive interactive label={ui.en.mascotLabel} sizes="150px" />
     <p class="prompt" aria-hidden="true"><span class="prompt-path">~/{site.siteName.toLowerCase()}</span> <span class="prompt-sign">$</span> cd ./this-page</p>
     <p class="nf-code">404: no such file or directory</p>
     <h1>{ui.en.nfTitle}</h1>

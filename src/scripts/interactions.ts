@@ -16,14 +16,13 @@ const progress = document.createElement('div');
 progress.className = 'scroll-progress';
 progress.setAttribute('aria-hidden', 'true');
 document.body.appendChild(progress);
+let spotEl: HTMLElement | null = null; // 背景光（滑鼠特效開啟時才有）
+let scrollMax = 0;
+const measure = () => { scrollMax = document.documentElement.scrollHeight - innerHeight; };
 const updateProgress = () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-  root.style.setProperty('--sy', `${scrollY}px`);
+  progress.style.transform = `scaleX(${scrollMax > 0 ? Math.min(1, scrollY / scrollMax) : 0})`;
+  spotEl?.style.setProperty('--sy', `${scrollY}px`);
 };
-addEventListener('scroll', updateProgress, { passive: true });
-addEventListener('resize', updateProgress);
-updateProgress();
 
 /* ---------- 選單標示目前區塊 ---------- */
 const navLinks = new Map<string, HTMLAnchorElement>();
@@ -32,14 +31,35 @@ document.querySelectorAll<HTMLAnchorElement>('.nav-links a').forEach((a) => {
   if (id) navLinks.set(id, a);
 });
 const sections = [...navLinks.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+// 先記下各區塊的位置，捲動時只做比較，不再反覆量版面
+let sectionTops: { id: string; top: number }[] = [];
+const measureSections = () => {
+  sectionTops = sections.map((s) => ({ id: s.id, top: s.getBoundingClientRect().top + scrollY }));
+};
+let currentId = '';
 const setActive = () => {
-  const y = innerHeight * 0.35;
-  let current = sections[0]?.id;
-  for (const s of sections) if (s.getBoundingClientRect().top <= y) current = s.id;
+  const y = scrollY + innerHeight * 0.35;
+  let current = sectionTops[0]?.id ?? '';
+  for (const s of sectionTops) if (s.top <= y) current = s.id;
+  // 捲到最底時，最後一個區塊（Contact）就算是目前區塊
+  if (scrollMax > 0 && scrollY >= scrollMax - 4 && sectionTops.length) current = sectionTops[sectionTops.length - 1].id;
+  if (current === currentId) return;
+  currentId = current;
   navLinks.forEach((a, id) => (id === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 };
-addEventListener('scroll', setActive, { passive: true });
-setActive();
+
+// 捲動時每個畫面最多更新一次
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { ticking = false; updateProgress(); setActive(); });
+}, { passive: true });
+const remeasure = () => { measure(); measureSections(); updateProgress(); setActive(); };
+addEventListener('resize', remeasure);
+addEventListener('load', remeasure);
+new ResizeObserver(remeasure).observe(document.body);
+remeasure();
 
 // 減少動態效果時吉祥物不會跳，就不要讓鍵盤選到它
 if (reduce) {
@@ -145,6 +165,8 @@ if (!reduce) {
     spot.className = 'grid-spot';
     spot.setAttribute('aria-hidden', 'true');
     document.body.appendChild(spot);
+    spotEl = spot;
+    updateProgress();
     let raf = 0, mx = 0, my = 0;
     addEventListener('pointermove', (e) => {
       mx = e.clientX; my = e.clientY;
