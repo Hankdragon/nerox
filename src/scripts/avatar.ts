@@ -3,12 +3,11 @@
  * - 第一次捲到頭像時演一次，之後每 12～25 秒隨機一次
  * - 只在頭像在畫面上、分頁在前景時才會演；設定「減少動態效果」時不演
  */
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reduceMotion as reduce, fx, msRange } from './env';
+
 const avatar = document.querySelector<HTMLElement>('.avatar');
 
-const fx = (window as any).__NEROX_FX ?? {};
-const minMs = (fx.avatarMinSeconds ?? 12) * 1000;
-const maxMs = Math.max(minMs, (fx.avatarMaxSeconds ?? 25) * 1000);
+const [minMs, maxMs] = msRange(fx.avatarMinSeconds, fx.avatarMaxSeconds, 12, 25);
 
 if (!reduce && avatar && fx.avatarIntruder !== false) {
   let visible = false;

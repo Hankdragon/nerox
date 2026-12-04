@@ -54,7 +54,18 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
     </script>
   )}
   <script is:inline define:vars={{ fx: site.effects }}>window.__NEROX_FX = fx;</script>
+  {splash && site.effects.splash && (
+    <script is:inline>
+    (function () {
+      try {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) document.documentElement.classList.add('splash');
+      } catch (e) {}
+    })();
+  </script>
+  )}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -83,7 +94,8 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
   <meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href={`${BASE}/favicon.png`} type="image/png" />
   <link rel="apple-touch-icon" href={`${BASE}/apple-touch-icon.png`} />
-  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  {/* 把 < > & 轉成 \u 編碼，避免內容裡出現 </script> 時跳出 JSON */}
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')} />}
   {gc && <script is:inline async data-goatcounter={`https://${gc}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   {cfToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
 </head>
@@ -119,8 +131,8 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
     <div class="wrap footer-inner">
       <p>© {new Date().getFullYear()} {ownerDisplay} · {site.siteName}</p>
       <div class="footer-links">
-        {site.github && <a href={site.github} target="_blank" rel="noopener">GitHub</a>}
-        {/^https?:\/\//i.test(site.discord) && <a href={site.discord} target="_blank" rel="noopener">Discord</a>}
+        {site.github && <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+        {/^https?:\/\//i.test(site.discord) && <a href={site.discord} target="_blank" rel="noopener noreferrer">Discord</a>}
         {site.email && <a href={`mailto:${site.email}`}>Email</a>}
       </div>
     </div>

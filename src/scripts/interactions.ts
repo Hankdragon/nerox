@@ -6,8 +6,8 @@
  * - 標題解碼動畫、捲動進度條、選單標示目前區塊、按鈕磁吸
  * 設定「減少動態效果」時只保留進度條和選單標示。
  */
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fx = (window as any).__NEROX_FX ?? {};
+import { reduceMotion as reduce, fx } from './env';
+
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches && fx.cursorEffects !== false;
 const root = document.documentElement;
 

@@ -85,6 +85,16 @@ order: 2
 
 貼連結到 LINE、FB、Discord 時顯示的圖片是 `public/og.png`（1200×630）。
 
+## 安全性
+
+- **內容安全政策（CSP）**：每一頁都只允許執行自己網站的程式；頁面裡的內嵌程式用雜湊值逐一放行。開了流量統計或聯絡表單時，`astro.config.mjs` 會自動放行那幾個網域。
+- **控制台**：Sveltia CMS 固定在 5.3.0 版並檢查檔案雜湊（SRI），CDN 上的檔案被竄改會被瀏覽器擋下；控制台也不能被其他網站嵌進框架。
+- **GitHub Actions**：外部 Action 都固定在特定 commit，權限只給必要的部分；Dependabot 每週檢查套件和 Action 的安全更新並自動開 PR。
+- **建置前型別檢查**：`npm run build` 會先跑 `astro check`，有錯誤就不會部署。
+- 對外連結都加上 `noopener noreferrer`，結構化資料會跳脫特殊字元。
+
+GitHub Pages 不能自訂 HTTP 標頭，所以 `X-Frame-Options`、`Strict-Transport-Security` 這類標頭沒辦法設定；HTTPS 由 GitHub Pages 自動提供。
+
 ## 在自己電腦上跑
 
 需要 Node.js 22 以上。
@@ -92,7 +102,8 @@ order: 2
 ```bash
 npm install
 npm run dev      # 開發模式：http://localhost:4321/nerox/
-npm run build    # 建置到 dist/
+npm run check    # 型別檢查
+npm run build    # 型別檢查後建置到 dist/
 npm run preview  # 預覽建置結果
 ```
 

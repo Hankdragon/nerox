@@ -1,4 +1,6 @@
 # 推到 main 分支後，自動建置並部署到 GitHub Pages
+# 外部 Action 都固定在特定版本的 commit（後面註解是版本號），避免被換成惡意程式；
+# Dependabot 會在有新版時自動開 PR 更新。
 name: Deploy to GitHub Pages
 
 on:
@@ -6,10 +8,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# 預設不給任何權限，只在需要的 job 開
+permissions: {}
 
 concurrency:
   group: pages
@@ -18,21 +18,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Build with Astro
-        uses: withastro/action@v6
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         with:
           node-version: 22
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

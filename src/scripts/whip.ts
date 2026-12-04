@@ -5,15 +5,14 @@
  * - 點 Nerox 文字：文字震一下、閃橘光、冒火花（不會出鞭子）
  * 設定「減少動態效果」時不播放。
  */
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reduceMotion as reduce, fx, msRange } from './env';
+
 const hero = document.querySelector<HTMLElement>('.hero-center');
 const mascot = document.querySelector<HTMLElement>('.hero-center .hero-mascot');
 const title = document.querySelector<HTMLElement>('.hero-center .hero-title');
 
-const fx = (window as any).__NEROX_FX ?? {};
 const whipOn = fx.whip !== false;
-const minMs = (fx.whipMinSeconds ?? 15) * 1000;
-const maxMs = Math.max(minMs, (fx.whipMaxSeconds ?? 30) * 1000);
+const [minMs, maxMs] = msRange(fx.whipMinSeconds, fx.whipMaxSeconds, 15, 30);
 
 if (!reduce && hero && mascot && title) {
   const NS = 'http://www.w3.org/2000/svg';

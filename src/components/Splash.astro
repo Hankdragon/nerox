@@ -6,14 +6,7 @@
 import Mascot from './Mascot.astro';
 import { site } from '../site.config';
 ---
-<script is:inline>
-  (function () {
-    try {
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce) document.documentElement.classList.add('splash');
-    } catch (e) {}
-  })();
-</script>
+<!-- 決定要不要顯示起始畫面的程式在 Base.astro 的 <head>（要在內容安全政策生效前執行） -->
 
 <div class="splash-screen" id="splash" aria-hidden="true">
   <div class="splash-inner">
