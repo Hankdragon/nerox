@@ -1,0 +1,14 @@
+# 每週檢查一次套件和 GitHub Actions 有沒有新版（含安全性更新），有的話自動開 PR
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
