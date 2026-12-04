@@ -59,7 +59,7 @@ export const ui = {
     navMain: '主選單',
     nav: { home: '首頁', about: '關於我', timeline: '經歷', projects: '作品', contact: '聯絡' },
     langSwitch: 'EN',
-    langSwitchLabel: 'Switch to English',
+    langSwitchLabel: 'EN — Switch to English',
     themeLabel: '主題',
     theme: { system: '跟隨系統', light: '淺色', dark: '深色' },
     aboutCue: '關於我',

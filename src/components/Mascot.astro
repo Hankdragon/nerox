@@ -10,8 +10,11 @@ interface Props {
   alive?: boolean;
   interactive?: boolean;
   label?: string;
+  /** 顯示寬度（給瀏覽器挑圖片尺寸用），例如 '34px'、'(max-width: 760px) 48vw, 250px' */
+  sizes?: string;
+  priority?: boolean;
 }
-const { class: className = '', alt = '', alive = false, interactive = false, label = '' } = Astro.props;
+const { class: className = '', alt = '', alive = false, interactive = false, label = '', sizes = '120px', priority = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const a11y = interactive
   ? { role: 'button', tabindex: '0', 'aria-label': label || alt || 'Mascot' }
@@ -21,7 +24,7 @@ const a11y = interactive
 ---
 {alive ? (
   <span class:list={['mascot-live', className]} data-mascot {...a11y}>
-    <img class="mascot" src={`${base}/mascot-body.png`} width="720" height="642" alt="" decoding="async" draggable="false" />
+    <img class="mascot" src={`${base}/mascot-body.png`} srcset={`${base}/mascot-body-240.png 240w, ${base}/mascot-body-480.png 480w, ${base}/mascot-body.png 720w`} sizes={sizes} width="720" height="642" alt="" decoding="async" draggable="false" fetchpriority={priority ? 'high' : undefined} />
     <span class="eye eye-l"><i></i></span>
     <span class="eye eye-r"><i></i></span>
   </span>
@@ -29,6 +32,9 @@ const a11y = interactive
   <img
     class:list={['mascot', className]}
     src={`${base}/mascot.png`}
+    srcset={`${base}/mascot-128.png 128w, ${base}/mascot-320.png 320w, ${base}/mascot.png 720w`}
+    sizes={sizes}
+    fetchpriority={priority ? 'high' : undefined}
     width="720"
     height="642"
     alt={alt}

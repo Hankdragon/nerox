@@ -36,6 +36,7 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
 <!doctype html>
 <html lang={htmlLang(lang)}>
 <head>
+  <meta charset="utf-8" />
   <script is:inline>
     (function () { try { var t = localStorage.getItem('nerox-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
   </script>
@@ -53,7 +54,6 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
     </script>
   )}
   <script is:inline define:vars={{ fx: site.effects }}>window.__NEROX_FX = fx;</script>
-  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
@@ -83,7 +83,6 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
   <meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href={`${BASE}/favicon.png`} type="image/png" />
   <link rel="apple-touch-icon" href={`${BASE}/apple-touch-icon.png`} />
-  <link rel="preload" href={`${BASE}/mascot-body.png`} as="image" />
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   {gc && <script is:inline async data-goatcounter={`https://${gc}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   {cfToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
@@ -95,7 +94,7 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href={home} aria-label={`${site.siteName} — ${L.nav.home}`}><Mascot class="brand-mascot" /><span>{site.siteName}</span></a>
+      <a class="brand" href={home} aria-label={`${site.siteName} — ${L.nav.home}`}><Mascot class="brand-mascot" sizes="34px" /><span>{site.siteName}</span></a>
       <nav class="nav-links" aria-label={L.navMain}>
         <a href={link('#top')}>{L.nav.home}</a>
         <a href={link('#about')}>{L.nav.about}</a>
