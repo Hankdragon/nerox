@@ -2,7 +2,7 @@
 
 Tingjung Lo 的個人網站，用 [Astro](https://astro.build) 做成靜態網站，透過 GitHub Actions 自動部署到 GitHub Pages。
 
-網址：https://hankdragon.github.io/nerox/ （英文）、https://hankdragon.github.io/nerox/zh/ （中文）
+網址：https://hankdragon.github.io/nerox/ （中英文同一個網址，預設英文，右上角「中文／EN」切換並記住選擇；網址加 `?lang=zh` 可以直接打開中文）
 
 ## 控制台（不用改程式碼）
 
@@ -29,7 +29,7 @@ Tingjung Lo 的個人網站，用 [Astro](https://astro.build) 做成靜態網�
 | --- | --- |
 | 名字、一句話介紹、關於我、技能、GitHub、Email、特效開關 | `src/data/site.json` |
 | 經歷（證照、競賽、選手培訓） | `src/data/timeline.json` |
-| 介面文字（中英） | `src/i18n.ts` |
+| 介面文字（中英） | `src/i18n.ts`（切換邏輯在 `src/scripts/lang.ts`） |
 | 新增／修改作品 | `src/content/projects/` 裡的 `.md` 檔 |
 | 作品封面圖 | 放到 `public/projects/`，再在作品檔寫 `image: 檔名.png` |
 | 吉祥物、網站小圖示、分享預覽圖 | `public/mascot.png`、`public/favicon.png`、`public/og.png` |
@@ -74,7 +74,7 @@ order: 2
 
 ### Google 搜尋（Search Console）
 
-網站已經有網站地圖（`/nerox/sitemap-index.xml`）、中英文對應標記和個人結構化資料。要讓 Google 更快收錄：
+網站已經有網站地圖（`/nerox/sitemap-index.xml`）和個人結構化資料。要讓 Google 更快收錄：
 
 1. 打開 https://search.google.com/search-console ，新增資源，選「網址前置字元」，填 `https://hankdragon.github.io/nerox/`
 2. 驗證方式選「HTML 標記」，複製 `content="..."` 引號裡那串

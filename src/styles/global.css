@@ -629,3 +629,10 @@ html.splash-out .splash-inner { transform: none; }
 
 .tl-empty { max-width: 760px; padding: 28px 24px; }
 .tl-empty p { margin: 0; }
+
+/* =========================================================
+   中英切換（同一個網址）：只顯示目前語言
+   ========================================================= */
+html:not([data-lang="zh"]) [data-l="zh"],
+html[data-lang="zh"] [data-l="en"] { display: none !important; }
+button.lang-switch { font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }

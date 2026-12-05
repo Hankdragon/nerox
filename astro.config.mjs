@@ -40,7 +40,8 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-Hant' } },
+      // 中英文同一個網址，/zh/ 只是轉址頁，不放進網站地圖
+      filter: (page) => !page.includes('/zh/'),
     }),
   ],
   security: {
