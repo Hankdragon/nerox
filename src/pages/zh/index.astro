@@ -1,5 +1,22 @@
 ---
-// 中文版首頁：/nerox/zh/
-import Home from '../../components/Home.astro';
+/**
+ * 舊的中文版網址 /nerox/zh/：記住選中文後，帶回 /nerox/（同一個網址，中英切換）
+ * 已經分享出去的 /nerox/zh/ 連結因此不會失效。
+ */
+import { BASE } from '../../i18n';
+const target = `${BASE}/?lang=zh`;
+const canonical = new URL(`${BASE}/`, Astro.site);
 ---
-<Home lang="zh" />
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <link rel="canonical" href={canonical} />
+  <title>Nerox</title>
+</head>
+<body>
+  <p><a href={target}>前往 Nerox</a></p>
+</body>
+</html>

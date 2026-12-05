@@ -1,0 +1,24 @@
+---
+/**
+ * 中英文字：兩種語言都輸出，用 CSS 只顯示目前選的那一種（網址不變）
+ * 兩種一樣時只輸出一份。
+ */
+interface Props {
+  en?: string;
+  zh?: string;
+  /** 外層標籤，預設 span；段落用 p */
+  as?: string;
+  class?: string;
+}
+const { en = '', zh = '', as = 'span', class: cls } = Astro.props;
+const Tag = as as any;
+const same = en === zh;
+---
+{same ? (
+  as === 'span' && !cls ? en : <Tag class={cls}>{en}</Tag>
+) : (
+  <>
+    <Tag class={cls} data-l="en" lang="en">{en}</Tag>
+    <Tag class={cls} data-l="zh" lang="zh-Hant">{zh}</Tag>
+  </>
+)}

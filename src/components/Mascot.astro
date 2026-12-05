@@ -10,14 +10,21 @@ interface Props {
   alive?: boolean;
   interactive?: boolean;
   label?: string;
+  /** 中文版的讀屏標籤（中英切換時會跟著換） */
+  labelZh?: string;
   /** 顯示寬度（給瀏覽器挑圖片尺寸用），例如 '34px'、'(max-width: 760px) 48vw, 250px' */
   sizes?: string;
   priority?: boolean;
 }
-const { class: className = '', alt = '', alive = false, interactive = false, label = '', sizes = '120px', priority = false } = Astro.props;
+const { class: className = '', alt = '', alive = false, interactive = false, label = '', labelZh = '', sizes = '120px', priority = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const a11y: Record<string, string> = interactive
-  ? { role: 'button', tabindex: '0', 'aria-label': label || alt || 'Mascot' }
+  ? {
+      role: 'button',
+      tabindex: '0',
+      'aria-label': label || alt || 'Mascot',
+      ...(labelZh ? { 'data-i18n': 'aria-label', 'data-en-aria-label': label || alt || 'Mascot', 'data-zh-aria-label': labelZh } : {}),
+    }
   : alt
     ? { role: 'img', 'aria-label': alt }
     : { 'aria-hidden': 'true' };

@@ -3,52 +3,57 @@ import '../styles/global.css';
 import Mascot from '../components/Mascot.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Splash from '../components/Splash.astro';
+import Tr from '../components/Tr.astro';
 import { site } from '../site.config';
-import { type Lang, t, href, htmlLang, pick, BASE } from '../i18n';
+import { ui, BASE } from '../i18n';
 
 interface Props {
-  lang?: Lang;
   title?: string;
   description?: string;
   splash?: boolean;
-  /** 另一種語言的對應網址（有的話會顯示語言切換、加 hreflang） */
-  alt?: string;
+  /** 顯示中英切換按鈕（同一個網址切換） */
+  langToggle?: boolean;
   /** 結構化資料（JSON-LD） */
   jsonld?: Record<string, unknown>;
+  noindex?: boolean;
 }
-const { lang = 'en', splash = false, alt, jsonld } = Astro.props;
-const L = t(lang);
-const ownerDisplay = site.ownerNameZh ? (lang === 'zh' ? `${site.ownerName}（${site.ownerNameZh}）` : `${site.ownerName} (${site.ownerNameZh})`) : site.ownerName;
-const title = Astro.props.title ?? `${site.siteName} — ${ownerDisplay}`;
-const description = Astro.props.description ?? (pick(lang, site.tagline, site.taglineEn) || L.personalSite(ownerDisplay));
-const home = href(lang);
-const isHome = Astro.url.pathname.replace(/\/$/, '') === home.replace(/\/$/, '');
+const { splash = false, langToggle = false, jsonld, noindex = false } = Astro.props;
+const E = ui.en, Z = ui.zh;
+const title = Astro.props.title ?? `${site.siteName} — ${site.ownerName}`;
+const description = Astro.props.description ?? (site.taglineEn || site.tagline || E.personalSite(site.ownerName));
+const home = `${BASE}/`;
+const isHome = Astro.url.pathname.replace(/\/$/, '') === BASE;
 const link = (hash: string) => (isHome ? hash : `${home}${hash}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const altUrl = alt ? new URL(alt, Astro.site) : undefined;
-const enUrl = lang === 'en' ? canonical : altUrl;
-const zhUrl = lang === 'zh' ? canonical : altUrl;
 const ogImage = new URL(`${BASE}/og.png`, Astro.site);
 const gc = /^[a-z0-9-]+$/i.test(site.analytics.goatcounter) ? site.analytics.goatcounter : '';
 const cfToken = /^[a-f0-9]{32}$/i.test(site.analytics.cloudflareToken) ? site.analytics.cloudflareToken : '';
 const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.googleVerification : '';
+const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
 ---
 <!doctype html>
-<html lang={htmlLang(lang)}>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <script is:inline>
     (function () { try { var t = localStorage.getItem('nerox-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
   </script>
-  {lang === 'en' && alt && (
-    <script is:inline define:vars={{ zhUrl: alt }}>
-      // 英文版首頁：之前選過中文，或瀏覽器是中文（而且沒選過英文），就自動帶到中文版
+  {langToggle && (
+    <script is:inline>
+      // 中英同一個網址：網址帶 ?lang=zh／?lang=en → 之前選過的語言 → 預設英文
       (function () {
         try {
-          var saved = localStorage.getItem('nerox-lang');
-          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          var prefersZh = String(langs[0] || '').toLowerCase().indexOf('zh') === 0;
-          if (saved === 'zh' || (!saved && prefersZh)) location.replace(zhUrl + location.hash);
+          var d = document.documentElement, l = '';
+          var q = (location.search.match(/[?&]lang=(en|zh)\b/) || [])[1];
+          if (q) {
+            l = q;
+            localStorage.setItem('nerox-lang', q);
+            history.replaceState(null, '', location.pathname + location.hash); // 網址拿掉 ?lang=，保持乾淨
+          }
+          if (!l) l = localStorage.getItem('nerox-lang') || '';
+          if (l !== 'zh') l = 'en'; // 預設英文
+          d.setAttribute('data-lang', l);
+          d.setAttribute('lang', l === 'zh' ? 'zh-Hant' : 'en');
         } catch (e) {}
       })();
     </script>
@@ -69,20 +74,15 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  {enUrl && zhUrl && (
-    <>
-      <link rel="alternate" hreflang="en" href={enUrl} />
-      <link rel="alternate" hreflang="zh-Hant" href={zhUrl} />
-      <link rel="alternate" hreflang="x-default" href={enUrl} />
-    </>
-  )}
+  {noindex && <meta name="robots" content="noindex" />}
   {gv && <meta name="google-site-verification" content={gv} />}
   <link rel="sitemap" href={`${BASE}/sitemap-index.xml`} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.siteName} />
-  <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_TW" />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
@@ -101,24 +101,26 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
 </head>
 <body>
   {splash && site.effects.splash && <Splash />}
-  <a class="skip" href="#main">{L.skip}</a>
+  <a class="skip" href="#main"><Tr en={E.skip} zh={Z.skip} /></a>
   <div class="tech-bg" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href={home} aria-label={`${site.siteName} — ${L.nav.home}`}><Mascot class="brand-mascot" sizes="34px" /><span>{site.siteName}</span></a>
-      <nav class="nav-links" aria-label={L.navMain}>
-        <a href={link('#top')}>{L.nav.home}</a>
-        <a href={link('#about')}>{L.nav.about}</a>
-        <a href={link('#timeline')}>{L.nav.timeline}</a>
-        <a href={link('#projects')}>{L.nav.projects}</a>
-        <a href={link('#contact')}>{L.nav.contact}</a>
+      <a class="brand" href={home} aria-label={`${site.siteName} — ${E.nav.home}`} data-i18n="aria-label" data-en-aria-label={`${site.siteName} — ${E.nav.home}`} data-zh-aria-label={`${site.siteName} — ${Z.nav.home}`}><Mascot class="brand-mascot" sizes="34px" /><span>{site.siteName}</span></a>
+      <nav class="nav-links" aria-label={E.navMain} data-i18n="aria-label" data-en-aria-label={E.navMain} data-zh-aria-label={Z.navMain}>
+        <a href={link('#top')}><Tr en={E.nav.home} zh={Z.nav.home} /></a>
+        <a href={link('#about')}><Tr en={E.nav.about} zh={Z.nav.about} /></a>
+        <a href={link('#timeline')}><Tr en={E.nav.timeline} zh={Z.nav.timeline} /></a>
+        <a href={link('#projects')}><Tr en={E.nav.projects} zh={Z.nav.projects} /></a>
+        <a href={link('#contact')}><Tr en={E.nav.contact} zh={Z.nav.contact} /></a>
       </nav>
       <div class="nav-tools">
-        {alt && (
-          <a class="lang-switch" href={alt} hreflang={lang === 'en' ? 'zh-Hant' : 'en'} lang={lang === 'en' ? 'zh-Hant' : 'en'} aria-label={L.langSwitchLabel} data-lang-to={lang === 'en' ? 'zh' : 'en'}>{L.langSwitch}</a>
+        {langToggle && (
+          <button class="lang-switch" type="button" data-lang-toggle data-i18n="aria-label" aria-label={E.langSwitchLabel} data-en-aria-label={E.langSwitchLabel} data-zh-aria-label={Z.langSwitchLabel}>
+            <span data-l="en" lang="zh-Hant">{E.langSwitch}</span><span data-l="zh" lang="en">{Z.langSwitch}</span>
+          </button>
         )}
-        <ThemeSwitch lang={lang} />
+        <ThemeSwitch />
       </div>
     </div>
   </header>
@@ -129,16 +131,17 @@ const gv = /^[A-Za-z0-9_-]{10,100}$/.test(site.googleVerification) ? site.google
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© {new Date().getFullYear()} {ownerDisplay} · {site.siteName}</p>
+      <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName}</p>
       <div class="footer-links">
         {site.github && <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
-        {/^https?:\/\//i.test(site.discord) && <a href={site.discord} target="_blank" rel="noopener noreferrer">Discord</a>}
+        {discord && <a href={discord} target="_blank" rel="noopener noreferrer">Discord</a>}
         {site.email && <a href={`mailto:${site.email}`}>Email</a>}
       </div>
     </div>
   </footer>
 
   <script>
+    import '../scripts/lang';
     import '../scripts/interactions';
   </script>
 </body>
