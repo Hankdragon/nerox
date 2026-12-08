@@ -9,6 +9,7 @@ import Tr from './Tr.astro';
 import { site, timeline } from '../site.config';
 import { ui, pick, BASE } from '../i18n';
 import { existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 
 const E = ui.en, Z = ui.zh;
 /** 同一份內容的中英文版本（缺翻譯時用另一種語言補） */
@@ -40,6 +41,19 @@ const aboutZh = pick('zh', site.about, site.aboutEn) ?? [];
 const aboutEn = pick('en', site.about, site.aboutEn) ?? [];
 const nameAlt = site.ownerNameZh;
 
+// 最後更新：最後一次提交到 GitHub 的時間（控制台存檔也算），拿不到就用建置時間
+const updated = (() => {
+  try {
+    const iso = execSync('git log -1 --format=%cI', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    const d = new Date(iso);
+    if (!Number.isNaN(d.getTime())) return d;
+  } catch {}
+  return new Date();
+})();
+const tpe = new Date(updated.getTime() + 8 * 3600 * 1000);
+const p2 = (v: number) => String(v).padStart(2, '0');
+const updatedText = `${tpe.getUTCFullYear()}.${p2(tpe.getUTCMonth() + 1)}.${p2(tpe.getUTCDate())}`;
+const updatedIso = `${tpe.toISOString().slice(0, 19)}+08:00`;
 // 結構化資料：讓 Google 知道這是誰的網站
 const sameAs = [github, discord].filter(Boolean);
 const jsonld = {
@@ -60,6 +74,7 @@ const jsonld = {
       name: site.siteName,
       url: new URL(`${BASE}/`, Astro.site).toString(),
       inLanguage: ['en', 'zh-Hant'],
+      dateModified: updated.toISOString(),
       author: { '@id': `${new URL(`${BASE}/`, Astro.site)}#person` },
     },
   ],
@@ -87,6 +102,7 @@ let sec = 0;
         <span class="clk-label">UTC</span>
       </span>
     </div>
+    <p class="hero-updated"><span class="clk-label"><Tr en="LAST UPDATED" zh="最後更新" /></span> <time class="clk-num" datetime={updatedIso}>{updatedText}</time></p>
     <a class="scroll-cue" href="#about"><Tr en={E.aboutCue} zh={Z.aboutCue} /> <span aria-hidden="true">↓</span></a>
   </section>
 

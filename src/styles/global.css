@@ -659,3 +659,21 @@ button.lang-switch { font: inherit; font-size: .85rem; font-weight: 700; cursor:
   .clk-full { display: none; }
   .clk-short { display: inline; }
 }
+
+/* 首頁：最後更新（電腦版在右下角，跟左下角的時鐘對齊） */
+.hero-updated {
+  position: absolute; right: 0; bottom: 28px; margin: 0;
+  display: inline-flex; gap: .7em; align-items: baseline;
+  font-family: var(--mono); font-size: .95rem; letter-spacing: .14em; line-height: 1.6;
+  text-transform: uppercase; white-space: nowrap;
+  animation: clk-in .8s ease .45s both;
+}
+.hero-updated .clk-num { font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  /* 時鐘太寬時，最後更新改放在時鐘上面一行 */
+  .hero-updated { left: 0; right: 0; justify-content: center; bottom: 56px; }
+  .hero-clock { justify-content: center; }
+}
+@media (max-width: 560px) {
+  .hero-updated { bottom: 42px; font-size: .74rem; letter-spacing: .1em; }
+}
