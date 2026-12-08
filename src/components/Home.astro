@@ -51,8 +51,9 @@ const updated = (() => {
   return new Date();
 })();
 const tpe = new Date(updated.getTime() + 8 * 3600 * 1000);
-const p2 = (v: number) => String(v).padStart(2, '0');
-const updatedText = `${tpe.getUTCFullYear()}.${p2(tpe.getUTCMonth() + 1)}.${p2(tpe.getUTCDate())}`;
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const updatedEn = `${MONTHS[tpe.getUTCMonth()]} ${tpe.getUTCFullYear()}`;
+const updatedZh = `${tpe.getUTCFullYear()} 年 ${tpe.getUTCMonth() + 1} 月`;
 const updatedIso = `${tpe.toISOString().slice(0, 19)}+08:00`;
 // 結構化資料：讓 Google 知道這是誰的網站
 const sameAs = [github, discord].filter(Boolean);
@@ -102,7 +103,7 @@ let sec = 0;
         <span class="clk-label">UTC</span>
       </span>
     </div>
-    <p class="hero-updated"><span class="clk-label"><Tr en="LAST UPDATED" zh="最後更新" /></span> <time class="clk-num" datetime={updatedIso}>{updatedText}</time></p>
+    <p class="hero-updated"><span class="clk-label"><Tr en="LAST UPDATED" zh="最後更新" /></span> <time class="clk-num" datetime={updatedIso}><Tr en={updatedEn} zh={updatedZh} /></time></p>
     <a class="scroll-cue" href="#about"><Tr en={E.aboutCue} zh={Z.aboutCue} /> <span aria-hidden="true">↓</span></a>
   </section>
 
