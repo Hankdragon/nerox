@@ -77,6 +77,12 @@ let sec = 0;
       <Mascot class="hero-mascot" alive interactive label={E.mascotLabel} labelZh={Z.mascotLabel} sizes="(max-width: 760px) 48vw, 250px" priority />
     </div>
     <h1 class="hero-title" aria-label={site.siteName}>{[...site.siteName].map((c, i) => <span aria-hidden="true" style={`--i:${i}`}>{c}</span>)}</h1>
+    <div class="hero-clock" data-clock hidden>
+      <span class="clk-date" data-clock-date></span>
+      <span class="clk-bar" aria-hidden="true"></span>
+      <time class="clk-time" data-clock-time></time>
+      <span class="clk-tz"><Tr en="Taipei" zh="台北" /> · UTC+8</span>
+    </div>
     <a class="scroll-cue" href="#about"><Tr en={E.aboutCue} zh={Z.aboutCue} /> <span aria-hidden="true">↓</span></a>
   </section>
 
@@ -273,6 +279,7 @@ let sec = 0;
 <script>
   import '../scripts/whip';
   import '../scripts/avatar';
+  import '../scripts/clock';
   import { reduceMotion as reduce } from '../scripts/env';
   import { currentLang } from '../scripts/lang';
 
