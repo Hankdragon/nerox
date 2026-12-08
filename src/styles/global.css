@@ -638,28 +638,17 @@ html[data-lang="zh"] [data-l="en"] { display: none !important; }
 button.lang-switch { font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
 
 /* =========================================================
-   首頁日期時間
+   首頁時鐘：「14 38 12 GMT+8, TAIPEI    06 38 12 UTC」
    ========================================================= */
 .hero-clock {
-  display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
-  margin: 2px 0 16px; padding: 8px 18px; border-radius: 999px;
-  font-family: var(--mono); font-size: .85rem; color: var(--muted);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow) 35%, transparent);
+  position: absolute; left: 0; bottom: 28px;
+  display: flex; flex-wrap: wrap; gap: 8px 48px;
+  font-family: var(--mono); font-size: 1rem; letter-spacing: .14em;
+  text-transform: uppercase; white-space: nowrap; text-align: left;
 }
 .hero-clock[hidden] { display: none; }
-.clk-date { letter-spacing: .04em; }
-.clk-bar { width: 1px; height: 14px; background: var(--border); }
-.clk-time { font-size: 1.15rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: .03em; }
-.clk-time i { font-style: normal; color: var(--accent); margin: 0 1px; animation: clk-blink 1s steps(1) infinite; }
-.clk-time b { color: var(--link); font-weight: 700; }
-.clk-tz { font-size: .75rem; opacity: .85; }
-.hero-clock.still .clk-time i { animation: none; }
-@keyframes clk-blink { 50% { opacity: .25; } }
-@media (max-width: 560px) {
-  .hero-clock { gap: 8px; padding: 6px 14px; font-size: .78rem; }
-  .clk-time { font-size: 1.05rem; }
-  .clk-bar { display: none; }
+.clk-num { color: var(--text); opacity: .82; font-variant-numeric: tabular-nums; }
+.clk-label { color: var(--muted); }
+@media (max-width: 760px) {
+  .hero-clock { position: static; order: 10; justify-content: center; margin-top: 18px; font-size: .82rem; gap: 6px 28px; }
 }

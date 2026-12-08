@@ -78,10 +78,8 @@ let sec = 0;
     </div>
     <h1 class="hero-title" aria-label={site.siteName}>{[...site.siteName].map((c, i) => <span aria-hidden="true" style={`--i:${i}`}>{c}</span>)}</h1>
     <div class="hero-clock" data-clock hidden>
-      <span class="clk-date" data-clock-date></span>
-      <span class="clk-bar" aria-hidden="true"></span>
-      <time class="clk-time" data-clock-time></time>
-      <span class="clk-tz"><Tr en="Taipei" zh="台北" /> · UTC+8</span>
+      <span class="clk"><time class="clk-num" data-clock-local></time> <span class="clk-label">GMT+8, <Tr en="TAIPEI" zh="台北" /></span></span>
+      <span class="clk"><time class="clk-num" data-clock-utc></time> <span class="clk-label">UTC</span></span>
     </div>
     <a class="scroll-cue" href="#about"><Tr en={E.aboutCue} zh={Z.aboutCue} /> <span aria-hidden="true">↓</span></a>
   </section>
