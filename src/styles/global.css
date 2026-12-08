@@ -641,14 +641,21 @@ button.lang-switch { font: inherit; font-size: .85rem; font-weight: 700; cursor:
    首頁時鐘：「14 38 12 GMT+8, TAIPEI    06 38 12 UTC」
    ========================================================= */
 .hero-clock {
-  position: absolute; left: 0; bottom: 28px;
-  display: flex; flex-wrap: wrap; gap: 8px 48px;
-  font-family: var(--mono); font-size: 1rem; letter-spacing: .14em;
+  position: absolute; left: 0; right: 0; bottom: 28px;
+  display: flex; gap: 8px 48px;
+  font-family: var(--mono); font-size: .95rem; letter-spacing: .14em; line-height: 1.6;
   text-transform: uppercase; white-space: nowrap; text-align: left;
+  animation: clk-in .8s ease .3s both;
 }
 .hero-clock[hidden] { display: none; }
+.clk { display: inline-flex; gap: .7em; align-items: baseline; }
 .clk-num { color: var(--text); opacity: .82; font-variant-numeric: tabular-nums; }
 .clk-label { color: var(--muted); }
-@media (max-width: 760px) {
-  .hero-clock { position: static; order: 10; justify-content: center; margin-top: 18px; font-size: .82rem; gap: 6px 28px; }
+.clk-short { display: none; }
+@keyframes clk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* 手機：同樣放在首頁底部，一行排完，台北縮寫成 TPE */
+@media (max-width: 560px) {
+  .hero-clock { bottom: 18px; justify-content: center; gap: 22px; font-size: .74rem; letter-spacing: .1em; }
+  .clk-full { display: none; }
+  .clk-short { display: inline; }
 }

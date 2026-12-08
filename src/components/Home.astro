@@ -77,9 +77,15 @@ let sec = 0;
       <Mascot class="hero-mascot" alive interactive label={E.mascotLabel} labelZh={Z.mascotLabel} sizes="(max-width: 760px) 48vw, 250px" priority />
     </div>
     <h1 class="hero-title" aria-label={site.siteName}>{[...site.siteName].map((c, i) => <span aria-hidden="true" style={`--i:${i}`}>{c}</span>)}</h1>
-    <div class="hero-clock" data-clock hidden>
-      <span class="clk"><time class="clk-num" data-clock-local></time> <span class="clk-label">GMT+8, <Tr en="TAIPEI" zh="台北" /></span></span>
-      <span class="clk"><time class="clk-num" data-clock-utc></time> <span class="clk-label">UTC</span></span>
+    <div class="hero-clock" data-clock hidden role="group" {...i18nAttr('aria-label', 'Current time in Taipei and UTC', '台北時間與世界標準時間')}>
+      <span class="clk">
+        <time class="clk-num" data-clock-local></time>
+        <span class="clk-label"><span class="clk-full">GMT+8, <Tr en="TAIPEI" zh="台北" /></span><span class="clk-short" aria-hidden="true"><Tr en="TPE" zh="台北" /></span></span>
+      </span>
+      <span class="clk">
+        <time class="clk-num" data-clock-utc></time>
+        <span class="clk-label">UTC</span>
+      </span>
     </div>
     <a class="scroll-cue" href="#about"><Tr en={E.aboutCue} zh={Z.aboutCue} /> <span aria-hidden="true">↓</span></a>
   </section>
