@@ -129,14 +129,32 @@ const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
     <slot />
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName}</p>
-      <div class="footer-links">
-        {site.github && <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
-        {discord && <a href={discord} target="_blank" rel="noopener noreferrer">Discord</a>}
+  <footer class="site-footer" data-footer>
+    <span class="footer-peek" aria-hidden="true"><Mascot sizes="64px" /></span>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={home}><Mascot class="brand-mascot" sizes="34px" /><span>{site.siteName}</span></a>
+        <p class="footer-meta">{site.ownerName} · <Tr en="Taipei, Taiwan" zh="台灣台北" /></p>
+        <p class="footer-coord" aria-hidden="true">25.03°N 121.56°E · GMT+8</p>
+      </div>
+      <nav class="footer-col" aria-label={E.navFooter} data-i18n="aria-label" data-en-aria-label={E.navFooter} data-zh-aria-label={Z.navFooter}>
+        <p class="footer-head">// <Tr en="navigate" zh="導覽" /></p>
+        <a href={link('#top')}><Tr en={E.nav.home} zh={Z.nav.home} /></a>
+        <a href={link('#about')}><Tr en={E.nav.about} zh={Z.nav.about} /></a>
+        <a href={link('#timeline')}><Tr en={E.nav.timeline} zh={Z.nav.timeline} /></a>
+        <a href={link('#projects')}><Tr en={E.nav.projects} zh={Z.nav.projects} /></a>
+        <a href={link('#contact')}><Tr en={E.nav.contact} zh={Z.nav.contact} /></a>
+      </nav>
+      <div class="footer-col">
+        <p class="footer-head">// <Tr en="connect" zh="聯絡" /></p>
+        {site.github && <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+        {discord && <a href={discord} target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>}
         {site.email && <a href={`mailto:${site.email}`}>Email</a>}
       </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName}</p>
+      <a class="to-top" href={link('#top')} data-to-top><span aria-hidden="true">↑</span> <Tr en="Back to top" zh="回到頂端" /></a>
     </div>
   </footer>
 

@@ -213,3 +213,14 @@ if (!reduce) {
     });
   }
 }
+
+// 頁尾：捲到底時吉祥物從上緣探頭
+{
+  const footer = document.querySelector<HTMLElement>('[data-footer]');
+  if (footer && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) footer.classList.toggle('peek', e.isIntersecting);
+    }, { threshold: 0.35 });
+    io.observe(footer);
+  } else footer?.classList.add('peek');
+}

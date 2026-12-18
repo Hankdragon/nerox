@@ -22,6 +22,7 @@ export const ui = {
   en: {
     skip: 'Skip to content',
     navMain: 'Main',
+    navFooter: 'Footer',
     nav: { home: 'Home', about: 'About Me', timeline: 'Experience', projects: 'Projects', contact: 'Contact' },
     langSwitch: '中文',
     langSwitchLabel: '切換成中文',
@@ -57,6 +58,7 @@ export const ui = {
   zh: {
     skip: '跳到主要內容',
     navMain: '主選單',
+    navFooter: '頁尾選單',
     nav: { home: '首頁', about: '關於我', timeline: '經歷', projects: '作品', contact: '聯絡' },
     langSwitch: 'EN',
     langSwitchLabel: 'EN — Switch to English',
