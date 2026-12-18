@@ -113,13 +113,35 @@ p { margin: 0 0 1em; }
 .nav-links a:hover { color: var(--text); background: var(--accent-soft); }
 
 /* 主題切換 */
-.theme-switch { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--border); }
+.theme-switch {
+  --ts-w: 32px; --ts-h: 28px; --ts-i: 1;
+  position: relative; display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px;
+  background: var(--accent-soft); border: 1px solid var(--border);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+/* 滑塊：依 --ts-i（0 淺色、1 系統、2 深色）滑過去，拖曳時跟著手指 */
+.ts-thumb {
+  position: absolute; top: 3px; left: 3px; width: var(--ts-w); height: var(--ts-h); border-radius: 999px;
+  background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 1px var(--border);
+  transform: translateX(calc(var(--ts-i) * (var(--ts-w) + 2px)));
+  transition: transform .32s cubic-bezier(.34, 1.4, .64, 1), background-color .3s;
+  pointer-events: none;
+}
+.theme-switch.dragging .ts-thumb { transition: background-color .3s; cursor: grabbing; }
 .theme-switch button {
-  display: grid; place-items: center; width: 32px; height: 28px; border: 0; border-radius: 999px;
-  background: transparent; color: var(--muted); cursor: pointer;
+  position: relative; z-index: 1;
+  display: grid; place-items: center; width: var(--ts-w); height: var(--ts-h); border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); cursor: pointer; transition: color .25s;
 }
 .theme-switch button:hover { color: var(--text); }
-.theme-switch button[aria-checked="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.theme-switch button[aria-checked="true"] { color: var(--text); }
+.theme-switch button[aria-checked="true"] svg { transform: rotate(-12deg) scale(1.08); }
+.theme-switch svg { transition: transform .35s ease; }
+/* 換主題時整頁顏色平順過渡 */
+html.theme-fading, html.theme-fading *:not(.ts-thumb, .theme-switch svg), html.theme-fading *::before, html.theme-fading *::after {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease !important;
+}
+@media (prefers-reduced-motion: reduce) { .ts-thumb, .theme-switch svg { transition: none; } }
 .theme-switch svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Buttons / tags ---------- */
@@ -302,7 +324,7 @@ body { position: relative; }
   .nav { gap: 6px; }
   .brand-mascot { width: 30px; }
   .nav-links a { padding: 6px 5px; font-size: .78rem; }
-  .theme-switch button { width: 26px; height: 26px; }
+  .theme-switch { --ts-w: 26px; --ts-h: 26px; }
   .theme-switch svg { width: 14px; height: 14px; }
 }
 @media (max-width: 360px) {
