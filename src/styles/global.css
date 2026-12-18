@@ -229,7 +229,8 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .footer-brand .brand { margin-bottom: 10px; }
 .site-footer p { margin: 0; }
 .footer-meta { color: var(--text); }
-.footer-head { font-family: var(--mono); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+.footer-coord, .footer-head { font-family: var(--mono); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+.footer-coord { margin-top: 6px !important; opacity: .7; }
 .footer-head { color: var(--accent); margin-bottom: 12px !important; }
 .footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .footer-col a, .to-top { color: var(--muted); text-decoration: none; position: relative; transition: color .2s, transform .2s; }
