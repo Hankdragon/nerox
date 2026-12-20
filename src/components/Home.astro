@@ -174,18 +174,26 @@ let sec = 0;
         </div>
       ) : (
       <ol class="timeline">
-        {timeline.map((item) => {
+        {timeline.map((item, i) => {
           const link = safeUrl(item.link);
+          // 同一年連續的項目只在第一筆顯示年份
+          const showDate = i === 0 || item.date !== timeline[i - 1].date;
+          // 有名次／入圍／得獎時，成績用強調色
+          const won = /入圍|名|獎|金|銀|銅|優|佳作|合格|finalist|place|award|winner|prize|pass|gold|silver|bronze|merit/i.test(`${item.result} ${item.result_en}`);
           return (
-            <li class="tl-item">
+            <li class={`tl-item${showDate ? '' : ' tl-same'}`}>
+              <p class="tl-date">{showDate ? item.date : ''}</p>
               <span class="tl-dot" aria-hidden="true"></span>
-              <p class="tl-date">{item.date}</p>
               <div class="card tl-card">
-                <span class={`tl-type tl-${item.type}`}><Tr en={E.timelineType[item.type]} zh={Z.timelineType[item.type]} /></span>
+                <div class="tl-top">
+                  <span class={`tl-type tl-${item.type}`}><Tr en={E.timelineType[item.type]} zh={Z.timelineType[item.type]} /></span>
+                  {(item.result || item.result_en) && <Tr class={`tl-result${won ? ' tl-won' : ''}`} {...both(item.result, item.result_en)} />}
+                </div>
                 <h3><Tr {...both(item.title, item.title_en)} /></h3>
-                {(item.org || item.org_en) && <Tr as="p" class="tl-org" {...both(item.org, item.org_en)} />}
-                {(item.result || item.result_en) && <Tr as="p" class="tl-result" {...both(item.result, item.result_en)} />}
-                {link && <a class="tl-link" href={link} target="_blank" rel="noopener noreferrer">{/github\.com/i.test(link) ? 'GitHub' : <Tr en={E.website} zh={Z.website} />} →</a>}
+                <div class="tl-foot">
+                  {(item.org || item.org_en) && <Tr as="p" class="tl-org" {...both(item.org, item.org_en)} />}
+                  {link && <a class="tl-link" href={link} target="_blank" rel="noopener noreferrer">{/github\.com/i.test(link) ? 'GitHub' : <Tr en={E.website} zh={Z.website} />} <span aria-hidden="true">↗</span></a>}
+                </div>
               </div>
             </li>
           );
