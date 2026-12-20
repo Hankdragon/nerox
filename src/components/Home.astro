@@ -179,7 +179,7 @@ let sec = 0;
           // 同一年連續的項目只在第一筆顯示年份
           const showDate = i === 0 || item.date !== timeline[i - 1].date;
           // 有名次／入圍／得獎時，成績用強調色
-          const won = /入圍|名|獎|金|銀|銅|優|佳作|合格|finalist|place|award|winner|prize|pass|gold|silver|bronze|merit/i.test(`${item.result} ${item.result_en}`);
+          const won = /入圍|入選|決賽|名|獎|金|銀|銅|優|佳作|合格|finalist|finals|place|award|winner|prize|pass|gold|silver|bronze|merit/i.test(`${item.result} ${item.result_en}`);
           return (
             <li class={`tl-item${showDate ? '' : ' tl-same'}`}>
               <p class="tl-date">{showDate ? item.date : ''}</p>
