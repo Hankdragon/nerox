@@ -50,6 +50,8 @@ export type TimelineItem = {
   title_en: string;
   org: string;
   org_en: string;
+  category: string;
+  category_en: string;
   result: string;
   result_en: string;
   link: string;
@@ -66,6 +68,8 @@ export const timeline: TimelineItem[] = ((timelineData as { items?: unknown[] })
       title_en: str(r.title_en),
       org: str(r.org),
       org_en: str(r.org_en),
+      category: str(r.category),
+      category_en: str(r.category_en),
       result: str(r.result),
       result_en: str(r.result_en),
       link: str(r.link),

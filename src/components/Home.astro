@@ -190,6 +190,7 @@ let sec = 0;
                   {(item.result || item.result_en) && <Tr class={`tl-result${won ? ' tl-won' : ''}`} {...both(item.result, item.result_en)} />}
                 </div>
                 <h3><Tr {...both(item.title, item.title_en)} /></h3>
+                {(item.category || item.category_en) && <Tr as="p" class="tl-cat" {...both(item.category, item.category_en)} />}
                 <div class="tl-foot">
                   {(item.org || item.org_en) && <Tr as="p" class="tl-org" {...both(item.org, item.org_en)} />}
                   {link && <a class="tl-link" href={link} target="_blank" rel="noopener noreferrer">{/github\.com/i.test(link) ? 'GitHub' : <Tr en={E.website} zh={Z.website} />} <span aria-hidden="true">↗</span></a>}

@@ -123,6 +123,8 @@ collections:
               - { name: title_en, label: 標題（英文）, widget: string, required: false }
               - { name: org, label: 單位／說明（中文）, widget: string, required: false }
               - { name: org_en, label: 單位／說明（英文）, widget: string, required: false }
+              - { name: category, label: 組別（中文）, hint: "例如 一般專題類，會顯示在標題下面", widget: string, required: false }
+              - { name: category_en, label: 組別（英文）, widget: string, required: false }
               - { name: result, label: 成績（中文）, hint: "例如 個人組 第一名、合格", widget: string, required: false }
               - { name: result_en, label: 成績（英文）, widget: string, required: false }
               - { name: link, label: 連結, widget: string, required: false }

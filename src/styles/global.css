@@ -749,3 +749,5 @@ button.lang-switch { font: inherit; font-size: .85rem; font-weight: 700; cursor:
 .site-footer .footer-brand .brand { color: var(--text); }
 .site-footer .footer-brand .brand span { display: inline; }
 .tl-result { font-family: inherit; font-size: .78rem; letter-spacing: .01em; }
+.tl-card h3:has(+ .tl-cat) { margin-bottom: 2px; }
+.tl-cat { margin: 0 0 8px; font-size: .9rem; font-weight: 600; color: var(--text); opacity: .8; }
