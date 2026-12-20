@@ -25,8 +25,9 @@ const imageSrcset = (img?: string) => {
   const file = img.split('/').pop()!;
   const m = file.match(/^(.*)\.webp$/i);
   if (!m || !existsSync(`public/projects/${m[1]}-640.webp`)) return undefined;
+  const small = existsSync(`public/projects/${m[1]}-480.webp`) ? `${BASE}/projects/${m[1]}-480.webp 480w, ` : '';
   const mid = existsSync(`public/projects/${m[1]}-960.webp`) ? `, ${BASE}/projects/${m[1]}-960.webp 960w` : '';
-  return `${BASE}/projects/${m[1]}-640.webp 640w${mid}, ${BASE}/projects/${file} 1200w`;
+  return `${small}${BASE}/projects/${m[1]}-640.webp 640w${mid}, ${BASE}/projects/${file} 1200w`;
 };
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft))
@@ -55,6 +56,13 @@ const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', '
 const updatedEn = `${MONTHS[tpe.getUTCMonth()]} ${tpe.getUTCFullYear()}`;
 const updatedZh = `${tpe.getUTCFullYear()} 年 ${tpe.getUTCMonth() + 1} 月`;
 const updatedIso = `${tpe.toISOString().slice(0, 19)}+08:00`;
+// 經歷：有名次／入圍／得獎的成績會用強調色，也會列進結構化資料的 award
+const isWin = (item: { result: string; result_en: string }) =>
+  /入圍|入選|決賽|名|獎|金|銀|銅|優|佳作|合格|finalist|finals|place|award|winner|prize|pass|gold|silver|bronze|merit/i.test(`${item.result} ${item.result_en}`);
+const awards = timeline.filter(isWin).map((i) => {
+  const t = i.title || i.title_en;
+  return [t.includes(i.date) ? '' : i.date, t, i.category, i.result].filter(Boolean).join(' ');
+});
 // 結構化資料：讓 Google 知道這是誰的網站
 const sameAs = [github, discord].filter(Boolean);
 const jsonld = {
@@ -69,6 +77,7 @@ const jsonld = {
       image: new URL(`${BASE}/avatar.webp`, Astro.site).toString(),
       ...(site.email ? { email: `mailto:${site.email}` } : {}),
       ...(sameAs.length ? { sameAs } : {}),
+      ...(awards.length ? { award: awards } : {}),
     },
     {
       '@type': 'WebSite',
@@ -117,7 +126,7 @@ let sec = 0;
       <div class="avatar" aria-hidden="true">
         <span class="avatar-ring"><i></i></span>
         <div class="avatar-frame">
-          <img class="avatar-img" src={`${BASE}/avatar.webp`} width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false" />
+          <img class="avatar-img" src={`${BASE}/avatar.webp`} srcset={`${BASE}/avatar-240.webp 240w, ${BASE}/avatar-320.webp 320w, ${BASE}/avatar.webp 480w`} sizes="(max-width: 760px) 140px, (max-width: 1000px) 20vw, 200px" width="480" height="480" alt="" loading="lazy" decoding="async" draggable="false" />
           <div class="avatar-intruder">
             <img class="avatar-side" src={`${BASE}/mascot-side.png`} width="438" height="554" alt="" loading="lazy" decoding="async" draggable="false" />
             <Mascot class="avatar-mascot" alive sizes="124px" />
@@ -179,7 +188,7 @@ let sec = 0;
           // 同一年連續的項目只在第一筆顯示年份
           const showDate = i === 0 || item.date !== timeline[i - 1].date;
           // 有名次／入圍／得獎時，成績用強調色
-          const won = /入圍|入選|決賽|名|獎|金|銀|銅|優|佳作|合格|finalist|finals|place|award|winner|prize|pass|gold|silver|bronze|merit/i.test(`${item.result} ${item.result_en}`);
+          const won = isWin(item);
           return (
             <li class={`tl-item${showDate ? '' : ' tl-same'}`}>
               <p class="tl-date">{showDate ? item.date : ''}</p>
@@ -229,7 +238,7 @@ let sec = 0;
           return (
             <article class="card project">
               <div class="project-thumb">
-                {img ? <img src={img} srcset={imageSrcset(p.image)} sizes="(max-width: 700px) 92vw, 340px" alt="" loading="lazy" decoding="async" width="1200" height="675" /> : <span class="thumb-letter" aria-hidden="true">{title.en.slice(0, 1)}</span>}
+                {img ? <img src={img} srcset={imageSrcset(p.image)} sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 1100px) 376px, 342px" alt="" loading="lazy" decoding="async" width="1200" height="675" /> : <span class="thumb-letter" aria-hidden="true">{title.en.slice(0, 1)}</span>}
               </div>
               <div class="project-body">
                 <h3><Tr {...title} /></h3>
