@@ -10,6 +10,17 @@
       "result": "入圍",
       "result_en": "Finalist",
       "link": "https://n8n-taiwanopen.pages.dev/"
+    },
+    {
+      "date": "2026",
+      "type": "competition",
+      "title": "2026 全國 AI 專題創意競賽",
+      "title_en": "2026 National AI Project Creativity Competition",
+      "org": "國立臺南大學數位學習科技學系",
+      "org_en": "Dept. of Digital Learning Technology, National University of Tainan",
+      "result": "一般專題類",
+      "result_en": "General Project Category",
+      "link": "https://phpweb4.nutn.edu.tw/ilt/wordpress/?page_id=4308"
     }
   ]
 }
