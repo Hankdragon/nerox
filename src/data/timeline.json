@@ -1,3 +1,15 @@
 {
-  "items": []
+  "items": [
+    {
+      "date": "2026",
+      "type": "competition",
+      "title": "n8n Taiwan Open Hackathon 2026｜全台大專院校 × 高中職 AI 自動化黑客松",
+      "title_en": "n8n Taiwan Open Hackathon 2026 — Nationwide AI Automation Hackathon",
+      "org": "虎智科技 TigerAI × n8n × AMD × 撼訊科技 TUL",
+      "org_en": "TigerAI × n8n × AMD × TUL",
+      "result": "入圍",
+      "result_en": "Finalist",
+      "link": "https://n8n-taiwanopen.pages.dev/"
+    }
+  ]
 }

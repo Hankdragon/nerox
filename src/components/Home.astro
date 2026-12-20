@@ -185,7 +185,7 @@ let sec = 0;
                 <h3><Tr {...both(item.title, item.title_en)} /></h3>
                 {(item.org || item.org_en) && <Tr as="p" class="tl-org" {...both(item.org, item.org_en)} />}
                 {(item.result || item.result_en) && <Tr as="p" class="tl-result" {...both(item.result, item.result_en)} />}
-                {link && <a class="tl-link" href={link} target="_blank" rel="noopener noreferrer">GitHub →</a>}
+                {link && <a class="tl-link" href={link} target="_blank" rel="noopener noreferrer">{/github\.com/i.test(link) ? 'GitHub' : <Tr en={E.website} zh={Z.website} />} →</a>}
               </div>
             </li>
           );
