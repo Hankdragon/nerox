@@ -130,7 +130,16 @@ const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
   </main>
 
   <footer class="site-footer" data-footer>
-    <span class="footer-peek" aria-hidden="true"><Mascot sizes="64px" /></span>
+    {site.quotes.length > 0 ? (
+      <div class="footer-peek" data-peek>
+        <div class="peek-bubble" role="status" aria-live="polite">
+          {site.quotes.map((q, i) => <span class="peek-quote" data-i={i} hidden><Tr en={q.en || q.zh} zh={q.zh || q.en} /></span>)}
+        </div>
+        <button class="peek-clip" type="button" data-peek-btn aria-label="Poke the mascot" data-i18n="aria-label" data-en-aria-label="Poke the mascot" data-zh-aria-label="戳一下吉祥物"><Mascot sizes="64px" /></button>
+      </div>
+    ) : (
+      <span class="footer-peek" aria-hidden="true"><span class="peek-clip"><Mascot sizes="64px" /></span></span>
+    )}
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href={home}><Mascot class="brand-mascot" sizes="34px" /><span>{site.siteName}</span></a>

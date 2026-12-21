@@ -27,5 +27,19 @@
     "avatarMaxSeconds": 25,
     "cursorEffects": true
   },
-  "googleVerification": ""
+  "googleVerification": "",
+  "quotes": [
+    {
+      "zh": "先做出來，再把它做好。",
+      "en": "Make it work, then make it better."
+    },
+    {
+      "zh": "每一次參賽，都是一次升級。",
+      "en": "Every competition is a level-up."
+    },
+    {
+      "zh": "Bug 不可怕，找不到它才可怕。",
+      "en": "Bugs aren't scary. Not finding them is."
+    }
+  ]
 }

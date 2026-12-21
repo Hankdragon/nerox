@@ -243,10 +243,25 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .to-top:hover span { transform: translateY(-2px); }
 .to-top span { display: inline-block; transition: transform .2s; }
 /* 吉祥物從頁尾上緣探頭 */
-.footer-peek { position: absolute; right: max(20px, calc((100% - 1080px) / 2 + 24px)); top: 0; width: 64px; height: 40px; overflow: hidden; transform: translateY(-100%); pointer-events: none; }
-.footer-peek img, .footer-peek picture, .footer-peek > * { display: block; width: 64px; transform: translateY(100%); transition: transform .6s cubic-bezier(.34, 1.5, .64, 1); }
-.site-footer.peek .footer-peek > * { transform: translateY(12%); }
-@media (prefers-reduced-motion: reduce) { .footer-peek > * { transition: none; } }
+.footer-peek { position: absolute; right: max(20px, calc((100% - 1080px) / 2 + 24px)); top: 0; width: 64px; height: 40px; transform: translateY(-100%); pointer-events: none; z-index: 2; }
+.peek-clip { display: block; width: 64px; height: 40px; overflow: hidden; padding: 0; margin: 0; border: 0; background: none; color: inherit; }
+.peek-clip > * { display: block; width: 64px; transform: translateY(100%); transition: transform .6s cubic-bezier(.34, 1.5, .64, 1); }
+.site-footer.peek .peek-clip > * { transform: translateY(12%); }
+/* 有語錄時：吉祥物可以點，點了說一句 */
+button.peek-clip { pointer-events: auto; cursor: pointer; border-radius: 12px 12px 0 0; -webkit-tap-highlight-color: transparent; }
+.site-footer.peek button.peek-clip:hover > * { transform: translateY(4%); }
+.footer-peek.talking .peek-clip > * { animation: peek-hop .5s cubic-bezier(.34, 1.4, .64, 1); }
+@keyframes peek-hop { 0% { transform: translateY(12%); } 40% { transform: translateY(-8%) rotate(-4deg); } 100% { transform: translateY(12%); } }
+.peek-bubble {
+  position: absolute; right: 46px; bottom: 30px; width: max-content; max-width: min(260px, 70vw);
+  padding: 9px 14px; border-radius: 14px 14px 4px 14px; background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow); color: var(--text); font-size: .88rem; line-height: 1.55; text-align: left;
+  opacity: 0; visibility: hidden; transform: translateY(6px) scale(.94); transform-origin: 100% 100%;
+  transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.4, .64, 1), visibility 0s linear .3s;
+}
+.footer-peek.talking .peek-bubble { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.4, .64, 1), visibility 0s; }
+.site-footer:not(.peek) .peek-bubble { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .peek-clip > * { transition: none; } .footer-peek.talking .peek-clip > * { animation: none; } .peek-bubble { transition: none; } }
 @media (max-width: 760px) {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
   .footer-brand { grid-column: 1 / -1; }

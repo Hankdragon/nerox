@@ -224,3 +224,27 @@ if (!reduce) {
     io.observe(footer);
   } else footer?.classList.add('peek');
 }
+
+// 頁尾吉祥物：點一下隨機說一句個人語錄（不重複上一句），6 秒後收起
+{
+  const peek = document.querySelector<HTMLElement>('[data-peek]');
+  const btn = peek?.querySelector<HTMLButtonElement>('[data-peek-btn]');
+  const quotes = peek ? [...peek.querySelectorAll<HTMLElement>('.peek-quote')] : [];
+  if (peek && btn && quotes.length) {
+    let last = -1;
+    let timer = 0;
+    const hide = () => peek.classList.remove('talking');
+    btn.addEventListener('click', () => {
+      let i = Math.floor(Math.random() * quotes.length);
+      if (quotes.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length;
+      last = i;
+      quotes.forEach((q, k) => (q.hidden = k !== i));
+      peek.classList.remove('talking');
+      void peek.offsetWidth; // 重新觸發跳一下的動畫
+      peek.classList.add('talking');
+      clearTimeout(timer);
+      timer = window.setTimeout(hide, 6000);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  }
+}

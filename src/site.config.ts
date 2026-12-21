@@ -22,6 +22,13 @@ export const site = {
   location: str(data.location),
   locationZh: str(data.locationZh),
   skills: list(data.skills),
+  /** 個人語錄：點頁尾探頭的吉祥物才會隨機說一句 */
+  quotes: (Array.isArray((data as Record<string, unknown>).quotes) ? ((data as Record<string, unknown>).quotes as unknown[]) : [])
+    .map((q) => {
+      const r = (q ?? {}) as Record<string, unknown>;
+      return { zh: str(r.zh).trim(), en: str(r.en).trim() };
+    })
+    .filter((q) => q.zh || q.en),
   github: str(data.github),
   discord: str((data as Record<string, unknown>).discord),
   email: str(data.email),
