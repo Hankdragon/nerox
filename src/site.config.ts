@@ -22,7 +22,15 @@ export const site = {
   location: str(data.location),
   locationZh: str(data.locationZh),
   skills: list(data.skills),
-  /** 個人思想錄：一篇可以有好幾段（換行分段）。頁尾吉祥物會說其中一篇的最後一段 */
+  /** 頁尾吉祥物的台詞：點探頭的吉祥物時隨機說一句（和思想錄分開） */
+  mascotLines: (Array.isArray((data as Record<string, unknown>).mascotLines) ? ((data as Record<string, unknown>).mascotLines as unknown[]) : [])
+    .map((q) => {
+      const r = (q ?? {}) as Record<string, unknown>;
+      const zh = str(r.zh).trim(), en = str(r.en).trim();
+      return { zh: zh || en, en: en || zh };
+    })
+    .filter((q) => q.zh),
+  /** 個人思想錄：一篇可以有好幾段（換行分段），只顯示在 /thoughts/ 頁 */
   thoughts: (Array.isArray((data as Record<string, unknown>).thoughts) ? ((data as Record<string, unknown>).thoughts as unknown[]) : [])
     .map((q) => {
       const r = (q ?? {}) as Record<string, unknown>;

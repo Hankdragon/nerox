@@ -225,7 +225,7 @@ if (!reduce) {
   } else footer?.classList.add('peek');
 }
 
-// 頁尾吉祥物：點一下隨機說一句個人思想錄（每篇的最後一段，不重複上一句），6 秒後收起
+// 頁尾吉祥物：點一下隨機說一句自己的台詞（不重複上一句），6 秒後收起
 {
   const peek = document.querySelector<HTMLElement>('[data-peek]');
   const btn = peek?.querySelector<HTMLButtonElement>('[data-peek-btn]');

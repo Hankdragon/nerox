@@ -131,10 +131,10 @@ const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
   </main>
 
   <footer class="site-footer" data-footer>
-    {site.thoughts.length > 0 ? (
+    {site.mascotLines.length > 0 ? (
       <div class="footer-peek" data-peek>
         <div class="peek-bubble" role="status" aria-live="polite">
-          {site.thoughts.map((t, i) => <span class="peek-quote" data-i={i} hidden><Tr en={t.en[t.en.length - 1]} zh={t.zh[t.zh.length - 1]} /></span>)}
+          {site.mascotLines.map((q, i) => <span class="peek-quote" data-i={i} hidden><Tr en={q.en} zh={q.zh} /></span>)}
         </div>
         <button class="peek-clip" type="button" data-peek-btn aria-label="Poke the mascot" data-i18n="aria-label" data-en-aria-label="Poke the mascot" data-zh-aria-label="戳一下吉祥物"><Mascot sizes="64px" /></button>
       </div>
