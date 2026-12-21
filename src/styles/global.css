@@ -680,10 +680,11 @@ html.splash-out .splash-inner { transform: none; }
 .tl-result { color: var(--text); background: var(--surface); }
 .tl-won { color: #fff; background: var(--accent); border-color: var(--accent); }
 .tl-won::before { content: "★"; margin-right: .45em; font-size: .9em; }
-.tl-link { display: inline-flex; align-items: center; gap: .3em; font-size: .88rem; font-weight: 700; color: var(--link); text-decoration: none; white-space: nowrap; }
-.tl-link span { transition: transform .2s; }
-.tl-link:hover span { transform: translate(2px, -2px); }
-.tl-link:hover { text-decoration: underline; }
+/* 經歷連結：和作品連結同一套膠囊按鈕，小一號 */
+.plink-sm { padding: 4px 11px 4px 9px; font-size: .8rem; gap: .4em; }
+.plink-sm .plink-ico { width: 13px; height: 13px; }
+.tl-foot { align-items: center; }
+.tl-link { margin-left: auto; }
 .tl-certificate { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--border)); }
 .tl-competition, .tl-coaching { color: var(--link); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 @media (max-width: 640px) {
