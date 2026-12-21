@@ -23,6 +23,7 @@ const title = Astro.props.title ?? `${site.siteName} — ${site.ownerName}`;
 const description = Astro.props.description ?? (site.taglineEn || site.tagline || E.personalSite(site.ownerName));
 const home = `${BASE}/`;
 const isHome = Astro.url.pathname.replace(/\/$/, '') === BASE;
+const isQuotes = Astro.url.pathname.replace(/\/$/, '') === `${BASE}/quotes`;
 const link = (hash: string) => (isHome ? hash : `${home}${hash}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${BASE}/og.png`, Astro.site);
@@ -153,6 +154,7 @@ const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
         <a href={link('#timeline')}><Tr en={E.nav.timeline} zh={Z.nav.timeline} /></a>
         <a href={link('#projects')}><Tr en={E.nav.projects} zh={Z.nav.projects} /></a>
         <a href={link('#contact')}><Tr en={E.nav.contact} zh={Z.nav.contact} /></a>
+        {site.quotes.length > 0 && <a href={`${BASE}/quotes/`} aria-current={isQuotes ? 'page' : undefined}><Tr en={E.nav.quotes} zh={Z.nav.quotes} /></a>}
       </nav>
       <div class="footer-col">
         <p class="footer-head">// <Tr en="connect" zh="聯絡" /></p>
@@ -163,7 +165,7 @@ const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
     </div>
     <div class="wrap footer-bottom">
       <p>© {new Date().getFullYear()} {site.ownerName} · {site.siteName}</p>
-      <a class="to-top" href={link('#top')} data-to-top><span aria-hidden="true">↑</span> <Tr en="Back to top" zh="回到頂端" /></a>
+      <a class="to-top" href={isHome ? '#top' : '#main'} data-to-top><span aria-hidden="true">↑</span> <Tr en="Back to top" zh="回到頂端" /></a>
     </div>
   </footer>
 
