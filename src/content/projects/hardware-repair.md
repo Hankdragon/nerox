@@ -6,6 +6,7 @@ summary_en: Prep notes and sample exam code for the Level B Computer Hardware Re
 tech: [HC-05 藍牙, Arduino, VB 2010, 硬體裝修]
 tech_en: [HC-05 Bluetooth, Arduino, VB 2010, Hardware Repair]
 repo: https://github.com/Hankdragon/computer-hardware-repair-level-b
+notion: https://right-pendulum-486.notion.site/34b38db1390c80dd8a82f9db031e837b
 image: hardware-repair.webp
 order: 2
 ---

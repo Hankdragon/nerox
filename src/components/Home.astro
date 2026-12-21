@@ -229,6 +229,7 @@ let sec = 0;
         {projects.map(({ data: p }) => {
           const url = safeUrl(p.url);
           const repo = safeUrl(p.repo);
+          const notion = safeUrl(p.notion);
           const img = imageSrc(p.image);
           const title = both(p.title, p.title_en);
           const summary = both(p.summary, p.summary_en);
@@ -249,10 +250,11 @@ let sec = 0;
                       <ul class="tags small" data-l="en" lang="en">{techEn.map((s) => <li>{s}</li>)}</ul>
                       <ul class="tags small" data-l="zh" lang="zh-Hant">{techZh.map((s) => <li>{s}</li>)}</ul>
                     </>)}
-                {(url || repo) && (
+                {(url || repo || notion) && (
                   <div class="project-links">
                     {url && <a href={url} target="_blank" rel="noopener noreferrer" {...i18nAttr('aria-label', `${E.website}: ${title.en}`, `${Z.website}: ${title.zh}`)}><Tr en={E.website} zh={Z.website} /> →</a>}
                     {repo && <a href={repo} target="_blank" rel="noopener noreferrer" {...i18nAttr('aria-label', `GitHub: ${title.en}`, `GitHub: ${title.zh}`)}>GitHub →</a>}
+                    {notion && <a href={notion} target="_blank" rel="noopener noreferrer" {...i18nAttr('aria-label', `Notion: ${title.en}`, `Notion: ${title.zh}`)}>Notion →</a>}
                   </div>
                 )}
               </div>

@@ -6,6 +6,7 @@ summary_en: My study notes for the Electrical & Electronics category of the Taic
 tech: [電機電子, 焊接, 555 多諧振盪器]
 tech_en: [Electronics, Soldering, 555 Multivibrator]
 repo: https://github.com/Hankdragon/junior-high-electrical-electronics-competition
+notion: https://right-pendulum-486.notion.site/3c838db1390c80a0b8d2d4a7aa682d9e
 image: electrical-competition.webp
 order: 1
 ---

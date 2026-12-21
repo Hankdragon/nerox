@@ -17,6 +17,7 @@ const projects = defineCollection({
     tech_en: z.array(z.string()).default([]),
     url: z.string().optional(),   // 作品網址
     repo: z.string().optional(),  // 原始碼網址
+    notion: z.string().optional(), // Notion 筆記網址
     image: z.string().optional(), // 放在 public/projects/ 的圖片檔名
     order: z.number().default(100), // 數字小的排前面
     draft: z.boolean().default(false), // true 就不會出現在網站上

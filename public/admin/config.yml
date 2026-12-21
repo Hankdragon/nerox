@@ -176,6 +176,7 @@ collections:
         field: { name: tag, label: 標籤, widget: string }
         required: false
       - { name: repo, label: GitHub 網址, widget: string, required: false }
+      - { name: notion, label: Notion 網址, hint: 要先在 Notion 按「分享 → 發佈到網路」，貼 notion.site 的網址, widget: string, required: false }
       - { name: url, label: 作品網址, widget: string, required: false }
       - { name: image, label: 封面圖, hint: "建議 16:9，例如 1200×675", widget: image, required: false }
       - { name: order, label: 排序, hint: "數字越小越前面", widget: number, value_type: int, default: 100 }
