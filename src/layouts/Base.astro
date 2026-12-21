@@ -23,7 +23,7 @@ const title = Astro.props.title ?? `${site.siteName} — ${site.ownerName}`;
 const description = Astro.props.description ?? (site.taglineEn || site.tagline || E.personalSite(site.ownerName));
 const home = `${BASE}/`;
 const isHome = Astro.url.pathname.replace(/\/$/, '') === BASE;
-const isQuotes = Astro.url.pathname.replace(/\/$/, '') === `${BASE}/quotes`;
+const isThoughts = Astro.url.pathname.replace(/\/$/, '') === `${BASE}/thoughts`;
 const link = (hash: string) => (isHome ? hash : `${home}${hash}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${BASE}/og.png`, Astro.site);
@@ -131,10 +131,10 @@ const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
   </main>
 
   <footer class="site-footer" data-footer>
-    {site.quotes.length > 0 ? (
+    {site.thoughts.length > 0 ? (
       <div class="footer-peek" data-peek>
         <div class="peek-bubble" role="status" aria-live="polite">
-          {site.quotes.map((q, i) => <span class="peek-quote" data-i={i} hidden><Tr en={q.en || q.zh} zh={q.zh || q.en} /></span>)}
+          {site.thoughts.map((t, i) => <span class="peek-quote" data-i={i} hidden><Tr en={t.en[t.en.length - 1]} zh={t.zh[t.zh.length - 1]} /></span>)}
         </div>
         <button class="peek-clip" type="button" data-peek-btn aria-label="Poke the mascot" data-i18n="aria-label" data-en-aria-label="Poke the mascot" data-zh-aria-label="戳一下吉祥物"><Mascot sizes="64px" /></button>
       </div>
@@ -154,7 +154,7 @@ const discord = /^https?:\/\//i.test(site.discord) ? site.discord : '';
         <a href={link('#timeline')}><Tr en={E.nav.timeline} zh={Z.nav.timeline} /></a>
         <a href={link('#projects')}><Tr en={E.nav.projects} zh={Z.nav.projects} /></a>
         <a href={link('#contact')}><Tr en={E.nav.contact} zh={Z.nav.contact} /></a>
-        {site.quotes.length > 0 && <a href={`${BASE}/quotes/`} aria-current={isQuotes ? 'page' : undefined}><Tr en={E.nav.quotes} zh={Z.nav.quotes} /></a>}
+        {site.thoughts.length > 0 && <a href={`${BASE}/thoughts/`} aria-current={isThoughts ? 'page' : undefined}><Tr en={E.nav.thoughts} zh={Z.nav.thoughts} /></a>}
       </nav>
       <div class="footer-col">
         <p class="footer-head">// <Tr en="connect" zh="聯絡" /></p>

@@ -803,3 +803,7 @@ button.lang-switch { font: inherit; font-size: .85rem; font-weight: 700; cursor:
   .quote-card::before { left: 14px; font-size: 2.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .quote-card { animation: none; transition: none; } }
+/* 思想錄：長段落用比較小的字、比較寬的行距 */
+.thought-card blockquote p { font-size: clamp(1.02rem, 1.8vw, 1.14rem); line-height: 1.9; }
+.thought-card blockquote p + p { margin-top: .9em; }
+.thought-card blockquote[lang="en"] p { line-height: 1.75; }

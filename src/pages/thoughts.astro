@@ -1,0 +1,49 @@
+---
+// 個人思想錄：只從頁尾「導覽」連過來，不放在主選單
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import Tr from '../components/Tr.astro';
+import { site } from '../site.config';
+import { ui, BASE } from '../i18n';
+
+const E = ui.en, Z = ui.zh;
+const thoughts = site.thoughts;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+const title = `${E.nav.thoughts} · ${site.siteName}`;
+const description = `${site.ownerName} — ${E.nav.thoughts} / ${Z.nav.thoughts}`;
+const same = (a: string[], b: string[]) => a.join('\n') === b.join('\n');
+---
+<Base title={title} description={description} langToggle noindex={thoughts.length === 0}>
+  <section class="wrap quotes-page">
+    <div class="quotes-head">
+      <Mascot class="quotes-mascot" alive interactive label={E.mascotLabel} labelZh={Z.mascotLabel} sizes="96px" />
+      <div>
+        <p class="eyebrow" aria-hidden="true">thoughts</p>
+        <h1><Tr en={E.nav.thoughts} zh={Z.nav.thoughts} /></h1>
+        <p class="quotes-count" aria-hidden="true">{n(thoughts.length - 1)} <Tr en={thoughts.length === 1 ? 'entry' : 'entries'} zh="篇" /></p>
+      </div>
+    </div>
+
+    {thoughts.length > 0 ? (
+      <ol class="quotes-list">
+        {thoughts.map((t, i) => (
+          <li class="quote-card thought-card" style={`--d: ${Math.min(i, 8) * 70}ms`}>
+            <span class="quote-no" aria-hidden="true">#{n(i)}</span>
+            {same(t.en, t.zh) ? (
+              <blockquote>{t.zh.map((p) => <p>{p}</p>)}</blockquote>
+            ) : (
+              <>
+                <blockquote data-l="en" lang="en">{t.en.map((p) => <p>{p}</p>)}</blockquote>
+                <blockquote data-l="zh" lang="zh-Hant">{t.zh.map((p) => <p>{p}</p>)}</blockquote>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="muted"><Tr en="Nothing here yet." zh="目前還沒有內容。" /></p>
+    )}
+
+    <a class="quotes-back" href={`${BASE}/`}><span aria-hidden="true">←</span> <Tr en={E.nav.home} zh={Z.nav.home} /></a>
+  </section>
+</Base>

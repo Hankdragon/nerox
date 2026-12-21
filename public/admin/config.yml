@@ -67,15 +67,15 @@ collections:
             widget: list
             field: { name: skill, label: 技能, widget: string }
             required: false
-          - name: quotes
-            label: 個人語錄
-            hint: 不會直接顯示；點頁尾探頭的吉祥物時隨機說一句。留空吉祥物就不說話
+          - name: thoughts
+            label: 個人思想錄
+            hint: 顯示在「個人思想錄」頁（頁尾導覽進去），換行就是分段；頁尾吉祥物被點時會說其中一篇的最後一段。全部刪掉的話頁尾連結也會消失
             widget: list
             collapsed: true
             summary: "{{fields.zh}}"
             fields:
-              - { name: zh, label: 中文, widget: string }
-              - { name: en, label: 英文（可留空，留空英文版也顯示中文）, widget: string, required: false }
+              - { name: zh, label: 中文, widget: text }
+              - { name: en, label: 英文（可留空，留空英文版也顯示中文）, widget: text, required: false }
             required: false
           - name: contactEndpoint
             label: 聯絡表單網址（Formspree）

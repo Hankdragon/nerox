@@ -22,13 +22,16 @@ export const site = {
   location: str(data.location),
   locationZh: str(data.locationZh),
   skills: list(data.skills),
-  /** 個人語錄：點頁尾探頭的吉祥物才會隨機說一句 */
-  quotes: (Array.isArray((data as Record<string, unknown>).quotes) ? ((data as Record<string, unknown>).quotes as unknown[]) : [])
+  /** 個人思想錄：一篇可以有好幾段（換行分段）。頁尾吉祥物會說其中一篇的最後一段 */
+  thoughts: (Array.isArray((data as Record<string, unknown>).thoughts) ? ((data as Record<string, unknown>).thoughts as unknown[]) : [])
     .map((q) => {
       const r = (q ?? {}) as Record<string, unknown>;
-      return { zh: str(r.zh).trim(), en: str(r.en).trim() };
+      const paras = (v: unknown) => str(v).split(/\n+/).map((s) => s.trim()).filter(Boolean);
+      const zh = paras(r.zh), en = paras(r.en);
+      // 沒寫英文就用中文，反之亦然
+      return { zh: zh.length ? zh : en, en: en.length ? en : zh };
     })
-    .filter((q) => q.zh || q.en),
+    .filter((q) => q.zh.length > 0),
   github: str(data.github),
   discord: str((data as Record<string, unknown>).discord),
   email: str(data.email),
