@@ -1,5 +1,7 @@
 {
   "name": "nerox",
+  "description": "Tingjung Lo's personal website, built with Astro",
+  "homepage": "https://hankdragon.github.io/nerox/",
   "type": "module",
   "version": "1.0.0",
   "private": true,

@@ -1,5 +1,5 @@
 # Nerox 控制台設定（Sveltia CMS）
-# 登入方式：在控制台按「Sign In with Token」，貼上 GitHub 權杖（作法見 README）
+# 登入方式：在控制台按「Sign In Using Access Token」，貼上 GitHub 權杖（作法見 docs/editing.md）
 
 backend:
   name: github
